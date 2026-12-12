@@ -1,0 +1,55 @@
+# Credentials (never commit)
+.secrets/
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+cookies*.txt
+
+# Reference media and full source transcripts: local only (see README "What is in Git")
+media/
+downloads/
+frames/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.opus
+*.aac
+*.flac
+*.part
+*.ytdl
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.vtt
+*.srt
+
+# Writer locks and temp files
+.locks/
+.*.tmp-*
+
+# Caches and temporary files
+.cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+tmp/
+temp/
+*.tmp
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
