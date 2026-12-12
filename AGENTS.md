@@ -46,3 +46,25 @@ Commit: `REFERENCES.md`, `catalog/`, `scripts/`, `tests/`, `docs/`, `README.md`,
 
 Never commit: `.secrets/`, `media/`, video/audio/frame files, full source transcripts, `.venv/`, `.locks/`, caches.
 Never print secrets. No commit, push, tag or release without the user's approval.
+
+## Token efficiency and development discipline
+
+Applies to all current and future work.
+
+- The North Star is engaging, visually compelling videos, not perpetual system development. This library exists to
+  serve that; it is not a product of its own.
+- Reuse existing inventories, extracted knowledge, documentation and verified evidence (`catalog/`,
+  `catalog/migrations/`, `docs/`). Avoid re-exploring the same files.
+- Use deterministic scripts for mechanical validation, calculations, schema checks and manifest verification
+  (`refs.py verify`, `refs.py rollback` without `--apply`, `tests/`).
+- Delegate routine extraction, documentation and technical investigation to cheaper models where available. Reserve
+  Opus for substantial creative reasoning, storytelling, art direction, complex problem-solving and meaningful quality
+  judgments.
+- Do not spawn several expensive subagents that research overlapping ground. Give each subagent only the files and
+  information its task needs.
+- Finish evaluations already running; do not start new experimental evaluation rounds automatically.
+- Separate material defects from minor improvements and subjective preferences. Experimental baseline models need to
+  be usable and reliable, not perfect.
+- Keep existing production quality gates and safeguards (integrity checks, rollback mapping, no unapproved downloads,
+  commits or deletions). Token efficiency is never an excuse for poor-quality output.
+- Avoid unnecessary infrastructure changes, overengineering and speculative improvements.
