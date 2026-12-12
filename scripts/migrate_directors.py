@@ -3,7 +3,8 @@
 Reads thePlotMarginsNarrative (metadata, media/<id>/video.mp4 + audio.wav, references/transcripts/<id>.json) and
 checks the Storyboard and Motion Animatic repositories for reference media. Originals are never modified or removed.
 Each file is copied to media/<id>/ via a temp file, hash-verified, probed for readability, then catalogued.
-Re-running skips files whose destination already matches the source hash. Writes:
+Re-running skips files whose destination already matches the source hash, and stops once the manifest is closed
+(status "closed": originals removed after verification). Writes:
   catalog/references.json                          the catalog (merged, not overwritten)
   catalog/migrations/2026-12-12-director-import.json  old -> new mapping, hashes, sizes, inventory, cleanup status
 
@@ -94,7 +95,12 @@ def main():
         manifest_path = root / "catalog" / "migrations" / f"{MIGRATION_ID}.json"
         prior = {}
         if manifest_path.exists():
-            prior = {e["old_path"]: e["status"] for e in json.loads(manifest_path.read_text("utf-8"))["entries"]}
+            existing = json.loads(manifest_path.read_text("utf-8"))
+            if existing.get("status") == "closed":
+                # The originals were removed after verification; re-importing would rewrite the record as missing.
+                sys.exit(f"{manifest_path.name} is closed (originals removed, consumers integrated); not re-run. "
+                         "Restore originals with refs.py rollback if a re-import is ever needed.")
+            prior = {e["old_path"]: e["status"] for e in existing["entries"]}
         entries, totals = [], {"copied_bytes": 0, "copied_files": 0, "skipped_verified": 0, "missing": 0}
 
         for meta_path in sorted((nar / "references" / "metadata").glob("*.json")):

@@ -1,8 +1,9 @@
 # Migration 2026-12-12: director media → central library
 
 Machine-readable record: `catalog/migrations/2026-12-12-director-import.json` (every old path, new ID/path, source
-and destination sha256 and size, readability, cleanup status, inventory). Re-run with
-`python3 scripts/migrate_directors.py`; it copies nothing that is already verified.
+and destination sha256 and size, readability, cleanup status, inventory). The migration
+is closed (manifest `status: "closed"`); `scripts/migrate_directors.py` now refuses to re-run, since the originals were
+removed and a re-import would rewrite them as missing.
 
 ## Source inventory
 
@@ -27,17 +28,24 @@ left in place. No reference media was tracked in Git in any director repository.
 - Exact duplicate videos by hash: none. Possible alternate encodes (same creator, duration within 0.1 s): none.
 - Missing at source: none. No downloads were made.
 
-## Cleanup pending
+## Cleanup and consumer integration (reconciled 2026-12-12)
 
-All 147 originals are kept. Narrative still reads them at their old paths:
+All three consumers completed prompt 002 (adopt the central library); recorded in the manifest's `consumers` block.
 
-- `scripts/process_media.py` (`media/`, `references/transcripts/`)
-- `scripts/text_metrics.py` (`references/transcripts/`)
-- `evaluations/2026-12-12-evidence-audit/audit.py` (`media/`, `references/transcripts/`)
+| Consumer | Commit | Integration | Reference media in the repository |
+| --- | --- | --- | --- |
+| thePlotMarginsNarrative | `68e386e` | complete: readers moved to the library (`process_media.py` → `audio_features.py`, `text_metrics.py`, evidence `audit.py`); `REFERENCES.md` is a pointer plus its selection | 147 originals removed after verification |
+| thePlotMarginsStoryboard | `ec112bf` | complete: pointer `REFERENCES.md` plus Storyboard selection | none (none at import) |
+| thePlotMarginsMotionAnimatic | `c75d6eb` | complete: built against the library from its first commit; pointer `REFERENCES.md`, selection in `docs/reference-library.md` | none (never held any) |
 
-An original can be deleted only after Narrative has moved to the library and passed prompt 002
-(`prompts/references/002-adopt-central-reference-library.md`). Then delete only the exact files listed in the
-manifest, after `refs.py verify` passes; no wildcard or recursive deletion.
+Narrative removed exactly the 147 originals listed here (922,142,472 bytes), each re-hashed against this manifest and
+the central copy before removal. Its record: `docs/reference-library-migration-removed.json` at `68e386e` (sha256
+`0975c69e…afaa6`), which matches the manifest entry for entry. Every manifest entry's `original` now reads "removed";
+`totals.originals_pending_cleanup` is 0 and `totals.originals_removed` is 147. Central copies are unchanged.
+
+Verified at reconciliation: `refs.py verify` 147/147; catalog assets equal manifest entries 147/147; `tests/test_refs.py`
+10/10; rollback applied into a scratch siblings root restored 147 files (922,142,472 bytes) with matching hashes, and
+against the real repositories reports 147 restorable without restoring them.
 
 ## Rollback
 

@@ -1,8 +1,39 @@
 {
   "migration": "2026-12-12-director-import",
   "date": "2026-12-12",
+  "status": "closed",
   "paths": "old_path is relative to the folder holding the repositories; new_path to the library root",
   "rollback": "python3 scripts/refs.py rollback --manifest catalog/migrations/2026-12-12-director-import.json [--apply]: copies a verified central file back to its exact old_path if that is missing",
+  "consumers": {
+    "reconciled": "2026-12-12",
+    "note": "inventory records each repository as found at import time; this block records the state after prompt 002 (adopt the central library) in each consumer",
+    "thePlotMarginsNarrative": {
+      "integration": "complete",
+      "commit": "68e386e680b0cebbdafcdad5b66c03c5486c4dbe",
+      "readers_moved": {
+        "scripts/process_media.py": "replaced by scripts/audio_features.py (library assets, no download)",
+        "scripts/text_metrics.py": "reads library transcripts",
+        "evaluations/2026-12-12-evidence-audit/audit.py": "reads library assets"
+      },
+      "intake": "REFERENCES.md is a pointer plus Narrative's selection of 49 reference IDs",
+      "originals_removed": 147,
+      "bytes_removed": 922142472,
+      "removal_record": "thePlotMarginsNarrative docs/reference-library-migration-removed.json @ 68e386e (sha256 0975c69ec4785577ea22e3b386bdf870deac3f3c7b1b4be86eb31f1ac00afaa6)",
+      "verified_by_narrative": "outputs reproduced byte-for-byte from library assets: analyses/text-metrics.json, evaluations/2026-12-12-evidence-audit/audit.json, 49 references/audio-features/*.json"
+    },
+    "thePlotMarginsStoryboard": {
+      "integration": "complete",
+      "commit": "ec112bf7f3ebcf98d9383820fe2b7d55f99743a1",
+      "intake": "REFERENCES.md is a non-authoritative pointer plus a Storyboard selection of central IDs",
+      "local_reference_media": "none (none found at import either)"
+    },
+    "thePlotMarginsMotionAnimatic": {
+      "integration": "complete (built against the library from its first commit; no separate migration commit)",
+      "commit": "c75d6eb9de05524e4cd4cd9625dd88c52012014c",
+      "intake": "REFERENCES.md is a non-authoritative pointer; selection of central IDs in docs/reference-library.md",
+      "local_reference_media": "none (repository never held reference URLs or media)"
+    }
+  },
   "inventory": {
     "thePlotMarginsNarrative": {
       "commit": "40bd41043ce16100a69831f4e75bd7642cf515f4",
@@ -136,7 +167,8 @@
     "files_catalogued": 147,
     "bytes_catalogued": 922142472,
     "missing_at_source": 0,
-    "originals_pending_cleanup": 147
+    "originals_pending_cleanup": 0,
+    "originals_removed": 147
   },
   "entries": [
     {
@@ -152,7 +184,7 @@
       "dest_bytes": 4986727,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -167,7 +199,7 @@
       "dest_bytes": 1248716,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -182,7 +214,7 @@
       "dest_bytes": 8095,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -197,7 +229,7 @@
       "dest_bytes": 5777084,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -212,7 +244,7 @@
       "dest_bytes": 1768268,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -227,7 +259,7 @@
       "dest_bytes": 16748,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -242,7 +274,7 @@
       "dest_bytes": 10297472,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -257,7 +289,7 @@
       "dest_bytes": 3284428,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -272,7 +304,7 @@
       "dest_bytes": 21674,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -287,7 +319,7 @@
       "dest_bytes": 5979546,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -302,7 +334,7 @@
       "dest_bytes": 1755924,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -317,7 +349,7 @@
       "dest_bytes": 12878,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -332,7 +364,7 @@
       "dest_bytes": 1526091,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -347,7 +379,7 @@
       "dest_bytes": 817272,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -362,7 +394,7 @@
       "dest_bytes": 6863,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -377,7 +409,7 @@
       "dest_bytes": 6747483,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -392,7 +424,7 @@
       "dest_bytes": 5242316,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -407,7 +439,7 @@
       "dest_bytes": 35671,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -422,7 +454,7 @@
       "dest_bytes": 60712179,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -437,7 +469,7 @@
       "dest_bytes": 2848190,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -452,7 +484,7 @@
       "dest_bytes": 21118,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -467,7 +499,7 @@
       "dest_bytes": 71210638,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -482,7 +514,7 @@
       "dest_bytes": 3560022,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -497,7 +529,7 @@
       "dest_bytes": 30919,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -512,7 +544,7 @@
       "dest_bytes": 94659197,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -527,7 +559,7 @@
       "dest_bytes": 4423116,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -542,7 +574,7 @@
       "dest_bytes": 37451,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -557,7 +589,7 @@
       "dest_bytes": 7453645,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -572,7 +604,7 @@
       "dest_bytes": 827126,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -587,7 +619,7 @@
       "dest_bytes": 8269,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -602,7 +634,7 @@
       "dest_bytes": 3421152,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -617,7 +649,7 @@
       "dest_bytes": 957900,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -632,7 +664,7 @@
       "dest_bytes": 9198,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -647,7 +679,7 @@
       "dest_bytes": 46755773,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -662,7 +694,7 @@
       "dest_bytes": 2237218,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -677,7 +709,7 @@
       "dest_bytes": 21356,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -692,7 +724,7 @@
       "dest_bytes": 2014038,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -707,7 +739,7 @@
       "dest_bytes": 1647440,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -722,7 +754,7 @@
       "dest_bytes": 12917,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -737,7 +769,7 @@
       "dest_bytes": 6248628,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -752,7 +784,7 @@
       "dest_bytes": 1491746,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -767,7 +799,7 @@
       "dest_bytes": 9330,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -782,7 +814,7 @@
       "dest_bytes": 17906736,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -797,7 +829,7 @@
       "dest_bytes": 2208546,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -812,7 +844,7 @@
       "dest_bytes": 14871,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -827,7 +859,7 @@
       "dest_bytes": 7380041,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -842,7 +874,7 @@
       "dest_bytes": 2227660,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -857,7 +889,7 @@
       "dest_bytes": 17807,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -872,7 +904,7 @@
       "dest_bytes": 22581562,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -887,7 +919,7 @@
       "dest_bytes": 3041380,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -902,7 +934,7 @@
       "dest_bytes": 24992,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -917,7 +949,7 @@
       "dest_bytes": 38673187,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -932,7 +964,7 @@
       "dest_bytes": 4872312,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -947,7 +979,7 @@
       "dest_bytes": 41740,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -962,7 +994,7 @@
       "dest_bytes": 16454375,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -977,7 +1009,7 @@
       "dest_bytes": 2097722,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -992,7 +1024,7 @@
       "dest_bytes": 15191,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1007,7 +1039,7 @@
       "dest_bytes": 2471975,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1022,7 +1054,7 @@
       "dest_bytes": 598818,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1037,7 +1069,7 @@
       "dest_bytes": 4635,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1052,7 +1084,7 @@
       "dest_bytes": 4952012,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1067,7 +1099,7 @@
       "dest_bytes": 1467624,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1082,7 +1114,7 @@
       "dest_bytes": 12126,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1097,7 +1129,7 @@
       "dest_bytes": 11956474,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1112,7 +1144,7 @@
       "dest_bytes": 3911116,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1127,7 +1159,7 @@
       "dest_bytes": 33478,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1142,7 +1174,7 @@
       "dest_bytes": 39763034,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1157,7 +1189,7 @@
       "dest_bytes": 2711470,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1172,7 +1204,7 @@
       "dest_bytes": 17690,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1187,7 +1219,7 @@
       "dest_bytes": 8796998,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1202,7 +1234,7 @@
       "dest_bytes": 995768,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1217,7 +1249,7 @@
       "dest_bytes": 8613,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1232,7 +1264,7 @@
       "dest_bytes": 5068382,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1247,7 +1279,7 @@
       "dest_bytes": 1956544,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1262,7 +1294,7 @@
       "dest_bytes": 14657,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1277,7 +1309,7 @@
       "dest_bytes": 9330580,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1292,7 +1324,7 @@
       "dest_bytes": 1494476,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1307,7 +1339,7 @@
       "dest_bytes": 11736,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1322,7 +1354,7 @@
       "dest_bytes": 5887478,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1337,7 +1369,7 @@
       "dest_bytes": 1610530,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1352,7 +1384,7 @@
       "dest_bytes": 11057,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1367,7 +1399,7 @@
       "dest_bytes": 22778790,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1382,7 +1414,7 @@
       "dest_bytes": 4711730,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1397,7 +1429,7 @@
       "dest_bytes": 30320,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1412,7 +1444,7 @@
       "dest_bytes": 11957347,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1427,7 +1459,7 @@
       "dest_bytes": 1050382,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1442,7 +1474,7 @@
       "dest_bytes": 9394,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1457,7 +1489,7 @@
       "dest_bytes": 3718808,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1472,7 +1504,7 @@
       "dest_bytes": 720128,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1487,7 +1519,7 @@
       "dest_bytes": 6103,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1502,7 +1534,7 @@
       "dest_bytes": 4245473,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1517,7 +1549,7 @@
       "dest_bytes": 1209122,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1532,7 +1564,7 @@
       "dest_bytes": 10326,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1547,7 +1579,7 @@
       "dest_bytes": 9475295,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1562,7 +1594,7 @@
       "dest_bytes": 2168952,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1577,7 +1609,7 @@
       "dest_bytes": 17833,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1592,7 +1624,7 @@
       "dest_bytes": 3510303,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1607,7 +1639,7 @@
       "dest_bytes": 856846,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1622,7 +1654,7 @@
       "dest_bytes": 5709,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1637,7 +1669,7 @@
       "dest_bytes": 6928782,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1652,7 +1684,7 @@
       "dest_bytes": 675546,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1667,7 +1699,7 @@
       "dest_bytes": 5289,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1682,7 +1714,7 @@
       "dest_bytes": 15723983,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1697,7 +1729,7 @@
       "dest_bytes": 1860386,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1712,7 +1744,7 @@
       "dest_bytes": 13786,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1727,7 +1759,7 @@
       "dest_bytes": 5640114,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1742,7 +1774,7 @@
       "dest_bytes": 1150412,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1757,7 +1789,7 @@
       "dest_bytes": 7615,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1772,7 +1804,7 @@
       "dest_bytes": 3503394,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1787,7 +1819,7 @@
       "dest_bytes": 1469900,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1802,7 +1834,7 @@
       "dest_bytes": 8479,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1817,7 +1849,7 @@
       "dest_bytes": 4402072,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1832,7 +1864,7 @@
       "dest_bytes": 2111608,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1847,7 +1879,7 @@
       "dest_bytes": 12869,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1862,7 +1894,7 @@
       "dest_bytes": 28201620,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1877,7 +1909,7 @@
       "dest_bytes": 4118648,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1892,7 +1924,7 @@
       "dest_bytes": 33626,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1907,7 +1939,7 @@
       "dest_bytes": 4064113,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1922,7 +1954,7 @@
       "dest_bytes": 781056,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1937,7 +1969,7 @@
       "dest_bytes": 4531,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1952,7 +1984,7 @@
       "dest_bytes": 12009795,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1967,7 +1999,7 @@
       "dest_bytes": 2730104,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1982,7 +2014,7 @@
       "dest_bytes": 18506,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -1997,7 +2029,7 @@
       "dest_bytes": 13461697,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2012,7 +2044,7 @@
       "dest_bytes": 549666,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2027,7 +2059,7 @@
       "dest_bytes": 3613,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2042,7 +2074,7 @@
       "dest_bytes": 4284040,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2057,7 +2089,7 @@
       "dest_bytes": 1656356,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2072,7 +2104,7 @@
       "dest_bytes": 12747,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2087,7 +2119,7 @@
       "dest_bytes": 43535987,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2102,7 +2134,7 @@
       "dest_bytes": 2285004,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2117,7 +2149,7 @@
       "dest_bytes": 15901,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2132,7 +2164,7 @@
       "dest_bytes": 3211721,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2147,7 +2179,7 @@
       "dest_bytes": 1605068,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2162,7 +2194,7 @@
       "dest_bytes": 9571,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2177,7 +2209,7 @@
       "dest_bytes": 31727966,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2192,7 +2224,7 @@
       "dest_bytes": 2867510,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2207,7 +2239,7 @@
       "dest_bytes": 22322,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2222,7 +2254,7 @@
       "dest_bytes": 20785244,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2237,7 +2269,7 @@
       "dest_bytes": 3264292,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2252,7 +2284,7 @@
       "dest_bytes": 27441,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2267,7 +2299,7 @@
       "dest_bytes": 7933455,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2282,7 +2314,7 @@
       "dest_bytes": 1653384,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2297,7 +2329,7 @@
       "dest_bytes": 11823,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2312,7 +2344,7 @@
       "dest_bytes": 38411517,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2327,7 +2359,7 @@
       "dest_bytes": 2032418,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     },
     {
       "old_repo": "thePlotMarginsNarrative",
@@ -2342,7 +2374,7 @@
       "dest_bytes": 17419,
       "readable": true,
       "status": "copied, verified",
-      "original": "kept, pending cleanup: Narrative readers still use this path"
+      "original": "removed 2026-12-12 by Narrative after hash verification against this entry; restore with refs.py rollback"
     }
   ]
 }
