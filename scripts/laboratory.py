@@ -10,10 +10,10 @@ import numpy as np
 import analyze
 import reflib
 import workflow
+import formula
 
 ROOT = analyze.ROOT
-AXES = ("story", "narration", "direction", "camera", "editing", "lighting",
-        "design", "acting", "sound", "captions")
+AXES = formula.AXES
 ENGINES = {
     "canvas": ("programmatic", "canvas-code",
                "Separate foreground, action and background layers. Animate transforms and "
@@ -51,7 +51,7 @@ TRANSLATION = {
 }
 
 
-def measure(path, speech, optical=True):
+def measure(path, speech, optical=True, observations=None):
     video, audio, duration, times, data, cuts, hist, levels, _ = analyze.measure(path, 12)
     words = [w for w in speech.get("words", []) if w["text"].strip()]
     runs = analyze.group_beats(words, .35)
@@ -73,14 +73,17 @@ def measure(path, speech, optical=True):
             100 * np.mean([any(abs(c - t) <= .25 for c in cuts) for t, _, _ in runs[1:]])
             if len(runs) > 1 else None),
     }
+    scan = None
     if optical:
         import camera
-        scan = camera.scan(path)
+        scan = camera.scan(path, trace=True)
         result["estimated_cuts_per_min"] = len(scan["cuts"]) * 60 / duration
         result["motion_fit_pct"] = 100 * scan["coverage"]
         for label, count in zip(camera.LABELS, scan["camera"]):
             result[label.lower().replace(" ", "_") + "_per_min"] = (
                 count * 60 / duration if scan["coverage"] else None)
+    if observations is not None:
+        observations.append(formula.windows(times, data, levels, duration, cuts, speech, runs, scan))
     return {k: round(float(v), 4) if v is not None else None for k, v in result.items()}
 
 
@@ -139,10 +142,13 @@ def package(model, engine, study, assets=None):
     if engine == "blender":
         modes = ["reference", "topic", "exact_story"] if model == "model-6-phanes" else ["topic"]
         manifest.update(pipeline="blender", input_modes=modes, checks="checks.json")
-    tests = [r["test"] for r in study["rules"]]
+    result = study.get("formula") or formula.derive([], study["rules"])
+    tests = [r["test"] for group in result["decisions"].values() for r in group]
     files = {"manifest.json": manifest, "study.json": study,
              "checks.json": {"model_id": model, "review": tests,
                              "unobserved": sorted(set(AXES) - {r["axis"] for r in study["rules"]})}}
+    files["formula.json"] = result
+    files["direction.md"] = formula.render(result)
     if assets is not None:
         if engine != "blender" or (model == "model-6-phanes" and assets["library"] != "ridiculous-story"):
             raise ValueError("Asset plan does not match the Blender profile")
@@ -181,26 +187,50 @@ def package(model, engine, study, assets=None):
                          "Inspect shared GLB compatibility before binding. Never rebuild a match.")
             if assets is not None:
                 lines.append("Resolve asset-plan.json for " + assets["library"] + " first.")
-        for rule in study["rules"]:
-            lines.extend([f"## {rule['axis']} ({rule['status']}, "
-                          f"{rule['support']}/{rule['selected']} documented)",
-                          f"When {rule['when']}, {rule['do']}", rule["test"]])
-            if role == producer and rule["axis"] in TRANSLATION[engine]:
-                lines.append(TRANSLATION[engine][rule["axis"]])
+        relevant = {
+            "planner": ("story", "narration", "direction", "editing", "sound"),
+            "storyboard": ("direction", "camera", "acting", "lighting", "editing", "captions"),
+            "assets": ("design", "acting", "lighting"),
+        }.get(role, AXES)
+        lines.append(formula.render(result, relevant))
+        if role == producer:
+            for axis, instruction in TRANSLATION[engine].items():
+                if result["decisions"][axis]:
+                    lines.append(instruction)
+        if role in ("storyboard", producer):
+            for phase, values in result["phases"].items():
+                if values:
+                    lines.append(phase.title() + " reference medians " + ", ".join(
+                        f"{k} {v['median']}" for k, v in values.items()))
         files[filename] = "\n\n".join(lines) + "\n"
     return files
 
 
-def recompile(path, model, engine, assets=None):
+def recompile(path, model, engine, assets=None, rules=None):
     """Retarget an existing local study without decoding the media again."""
     study = json.loads(path.read_text(encoding="utf-8"))
     if study["schema_version"] != 1 or not study["sources"]:
         raise ValueError("Unsupported study")
+    if rules is not None:
+        if any("seconds" not in s for s in study["sources"]) or "formula" not in study:
+            raise ValueError("Re-measure this older study before revising evidence")
+        study["rules"] = review(rules, {s["sha256"]: s["seconds"] for s in study["sources"]})
+        result = study["formula"]
+        revised = formula.derive([], study["rules"])
+        for axis in AXES:
+            measured = [r for r in result["decisions"][axis] if "signal" in r]
+            result["decisions"][axis] = measured + revised["decisions"][axis]
+        result["review_needed"] = revised["review_needed"]
     return package(model, engine, study, assets)
 
 
 def build(model, engine, paths, rules=(), candidate=None, optical=True, collection=None, assets=None):
     validate_id(model)
+    return package(model, engine, research(paths, rules, candidate, optical, collection), assets)
+
+
+def research(paths, rules=(), candidate=None, optical=True, collection=None):
+    observations = []
     sources = {}
     for path in paths:
         path = path.resolve(strict=True)
@@ -216,15 +246,16 @@ def build(model, engine, paths, rules=(), candidate=None, optical=True, collecti
     rows, provenance = {}, []
     for sha, path in sorted(sources.items()):
         speech = analyze.transcript(path)
-        rows[sha] = measure(path, speech, optical)
-        provenance.append({"sha256": sha, "bytes": path.stat().st_size,
+        rows[sha] = measure(path, speech, optical, observations)
+        provenance.append({"sha256": sha, "bytes": path.stat().st_size, "seconds": rows[sha]["seconds"],
                            "speech_sha256": digest(speech) if speech else None})
     checked = review(rules, {k: v["seconds"] for k, v in rows.items()})
     comparison = measure(candidate.resolve(), {}, optical) if candidate else None
     study = dict(schema_version=1, collection=collection, sources=provenance,
                  candidate_sha256=holdout, optical=optical,
                  metrics=summarize(list(rows.values()), comparison), rules=checked)
-    return package(model, engine, study, assets)
+    study["formula"] = formula.derive(observations, checked)
+    return study
 
 
 def encode(value):
@@ -236,8 +267,11 @@ def digest(value):
 
 
 def publish(files, root=ROOT):
-    model = files["manifest.json"]["id"]
-    dest = root / "research" / "laboratory" / digest(files) / "models" / model
+    dest = root / "research" / "laboratory" / digest(files)
+    if "manifest.json" in files:
+        model = files["manifest.json"]["id"]
+        validate_id(model)
+        dest = dest / "models" / model
     with reflib.Lock(root, "laboratory"):
         dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
@@ -261,23 +295,28 @@ def main():
     source.add_argument("--collection")
     source.add_argument("--study", type=Path)
     source.add_argument("--files", nargs="+", type=Path)
-    parser.add_argument("--engine", choices=ENGINES, required=True)
-    parser.add_argument("--model", required=True)
+    parser.add_argument("--engine", choices=ENGINES)
+    parser.add_argument("--model")
     parser.add_argument("--review", type=Path)
     parser.add_argument("--assets", type=Path)
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--skip-optical", action="store_true")
     args = parser.parse_args()
+    if bool(args.engine) != bool(args.model) or (not args.engine and (args.study or args.assets)):
+        parser.error("Supply both --engine and --model for adaptation, or neither for research")
     assets = json.loads(args.assets.read_text(encoding="utf-8")) if args.assets else None
+    rules = json.loads(args.review.read_text(encoding="utf-8")) if args.review else None
     if args.study:
-        if args.review or args.candidate or args.skip_optical:
-            parser.error("Retargeting keeps all measurements and reviewed rules unchanged")
-        print(publish(recompile(args.study, args.model, args.engine, assets)))
+        if args.candidate or args.skip_optical:
+            parser.error("Retargeting preserves measurements")
+        print(publish(recompile(args.study, args.model, args.engine, assets, rules)))
         return
     paths = workflow.collection_files(ROOT, args.collection) if args.collection else args.files
-    rules = json.loads(args.review.read_text(encoding="utf-8")) if args.review else []
-    files = build(args.model, args.engine, paths, rules, args.candidate,
-                  not args.skip_optical, args.collection, assets)
+    study = research(paths, rules or [], args.candidate, not args.skip_optical, args.collection)
+    files = {"study.json": study, "formula.json": study["formula"],
+             "direction.md": formula.render(study["formula"])}
+    if args.engine:
+        files = package(args.model, args.engine, study, assets)
     print(publish(files))
 
 

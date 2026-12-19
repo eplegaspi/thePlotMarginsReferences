@@ -47,7 +47,10 @@ class Laboratory(unittest.TestCase):
             manifest = other["manifest.json"]
             self.assertFalse(manifest["enabled"])
             self.assertEqual(manifest["supported_engines"], [lab.ENGINES[engine][0]])
-            for filename in manifest["instructions"].values():
+            for role, filename in manifest["instructions"].items():
+                if role == "assets":
+                    self.assertNotIn("Readable?", other[filename])
+                    continue
                 self.assertIn("Readable?", other[filename])
         (dest / "planning.md").write_text("editor")
         with self.assertRaises(ValueError):

@@ -6,7 +6,20 @@ Start with a request like “Study ridiculous-story for Blender, use Phanes as t
     draft = adapt(study, renderer, model_id)
     evaluation = compare(candidate, study) + muted review + audio review
 
-## Run locally
+## Collection first
+
+Use the [local Codex workflow](../.agents/skills/creative-model-laboratory/SKILL.md) for semantic review and a complete handoff. The CLI alone creates a draft. Run these steps from the Laboratory root with any verified collection and a free model ID.
+
+```bash
+STUDY=$(.venv/bin/python scripts/laboratory.py --collection ridiculous-story) &&
+.venv/bin/python scripts/laboratory.py --study "$STUDY/study.json" --engine blender --model model-7-story-study
+```
+
+Add --review with the locally authored observation array in the second step. It replaces the previous review without decoding media again. The first pass compares the opening 15 percent, middle 70 percent and ending 15 percent. These windows are descriptive and do not identify plot functions. The opening movement test compares the first second with other non-overlapping seconds having at least half of motion samples fitted. The editing test compares speech-run starts against 100 evenly spaced points. Speech rhythm needs timed words. English wording tests depend on segmentation. Treat direction, acting, art direction and intent as review tasks.
+
+Trial defaults require three eligible clips, a mean rate of at least 60 percent and, for controlled tests, a gap of at least 15 percentage points. These are exploratory heuristics. Review contradictory observations before transfer. Per-clip votes are equally weighted. Files under research are disposable drafts, never production registrations.
+
+## Worked Blender example
 
 Use the README environment. Existing intake, catalog, transcript and PDF workflows stay intact. The compiler reads already available material. It never consumes the inbox, downloads, pays providers or activates a Desk model.
 

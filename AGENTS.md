@@ -1,5 +1,9 @@
 # Agent instructions
 
+## Laboratory
+
+For video-to-model requests follow [creative-model-laboratory](.agents/skills/creative-model-laboratory/SKILL.md). Derive a reusable creative formula first, then adapt it to the requested engine and the destination Studio workflow. A report alone does not complete a model request. Existing intake and reporting commands remain available independently.
+
 ## Purpose
 
 All topics and genres are welcome, including fiction and entertainment. There is no educational requirement, topic eligibility check or editorial approval step. Analysis and text extraction belong here.

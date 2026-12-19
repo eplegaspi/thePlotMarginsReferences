@@ -1,6 +1,10 @@
 # The Plot Margins Laboratory
 
-[Build a creative model](docs/laboratory.md) from a verified collection or selected local clips. Keep the story, performance and visual rules portable. Choose Blender, Canvas or Three.js for the production instructions. Compare an independent render against the same evidence.
+Give local Codex a collection, a target engine and the destination Studio checkout. The [Laboratory workflow](.agents/skills/creative-model-laboratory/SKILL.md) studies the creative choices across stories, develops a reusable formula, adapts it to production roles and tests it on a different premise.
+
+> Study the ridiculous-story collection. Use Blender. Build an original creative-model candidate for thePlotMarginsStudio and inspect thePlotMargins3D for Blender integration. Follow the Laboratory workflow and keep output local.
+
+For a measurement-only first pass run `.venv/bin/python scripts/laboratory.py --collection ridiculous-story`. This creates an engine-independent study. Inspect the evidence before adapting the result. [Command reference](docs/laboratory.md)
 
 ## Reference library
 
