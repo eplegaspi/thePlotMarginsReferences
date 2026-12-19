@@ -42,12 +42,6 @@ def git(repo, *args):
     return r.stdout.strip() if r.returncode == 0 else None
 
 
-def intake_urls(root):
-    text = (root / "REFERENCES.md").read_text(encoding="utf-8")
-    text = text.split("## Intake", 1)[1] if "## Intake" in text else text
-    return [m.group(1) for m in (re.match(r"\s*(https?://\S+)", l) for l in text.splitlines()) if m]
-
-
 def media_scan(repo):
     """Every media-like file in a repository except .git/.venv/.secrets (tracked or not)."""
     out = []
@@ -89,7 +83,7 @@ def main():
     with reflib.Lock(root):
         catalog = reflib.load_catalog(root) if catalog_path.exists() else reflib.empty_catalog()
         by_id = {r["id"]: r for r in catalog["references"]}
-        intake = set(intake_urls(root))
+        intake = set(reflib.submitted_urls(root))
         intake_keys = {reflib.url_key(u): u for u in intake}
         nar_commit = git(nar, "rev-parse", "HEAD") or reflib.UNKNOWN
         manifest_path = root / "catalog" / "migrations" / f"{MIGRATION_ID}.json"

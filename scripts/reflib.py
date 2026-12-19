@@ -4,7 +4,7 @@ Standard library only, so any consumer can import it with a plain python3:
 
     import sys; sys.path.insert(0, "<library root>/scripts")
     import reflib
-    lib = reflib.Library()                  # root: $PLOTMARGINS_REFERENCES_ROOT, else this file's repository
+    lib = reflib.Library()                  # root: $VIDEO_RESEARCH_ROOT, else this file's repository
     ref = lib.get("facebook-1132947506003279")   # or any submitted / canonical URL
     lib.asset_path(ref, "video")            # absolute Path; raises MediaMissing with a fix-it message if absent
 
@@ -20,7 +20,8 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-ROOT_ENV = "PLOTMARGINS_REFERENCES_ROOT"
+ROOT_ENV = "VIDEO_RESEARCH_ROOT"
+LEGACY_ROOT_ENV = "PLOTMARGINS_REFERENCES_ROOT"
 DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 CATALOG_REL = "catalog/references.json"
 SCHEMA_VERSION = 1
@@ -44,11 +45,11 @@ class MediaMissing(LibraryError):
 
 
 def resolve_root(root=None):
-    root = Path(root or os.environ.get(ROOT_ENV) or DEFAULT_ROOT).expanduser().resolve()
+    root = Path(root or os.environ.get(ROOT_ENV) or os.environ.get(LEGACY_ROOT_ENV) or DEFAULT_ROOT).expanduser().resolve()
     if not (root / CATALOG_REL).is_file():
         raise LibraryMissing(
-            f"No reference library catalog at {root / CATALOG_REL}. Clone thePlotMarginsReferences next to this "
-            f"repository, or set {ROOT_ENV} to its path.")
+            f"No reference library catalog at {root / CATALOG_REL}. Specify the library "
+            f"root, or set {ROOT_ENV} to its path.")
     return root
 
 
@@ -138,6 +139,28 @@ def copy_verified(src, dest, expected_sha256):
     finally:
         if tmp.exists():
             tmp.unlink()
+
+
+def read_transcript(path):
+    """Adapt nested faster-whisper word records in memory, leaving source bytes intact."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if (isinstance(data.get("words"), int) or "words" not in data) and isinstance(data.get("segments"), list):
+        words = [{"text": word["word"], "start": word["start"], "end": word["end"]}
+                 for segment in data["segments"] for word in segment["words"]]
+        if len(words) != data.get("words",len(words)):
+            raise ValueError(f"Inconsistent word count in {path}")
+        return {"language": data.get("language", "unknown"), "words": words,
+                "text": data.get("transcript") or " ".join(w["text"] for w in words)}
+    return data
+
+
+def submitted_urls(root):
+    for name, heading in (("INBOX.md", "## Intake"), ("LIBRARY.md", "## Processed")):
+        path = root / name
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").split(heading, 1)[-1].splitlines():
+                if line.lstrip().startswith(("https://", "http://")):
+                    yield line.split()[0]
 
 
 class Lock:
@@ -230,7 +253,7 @@ class Library:
         return sorted(self.by_id)
 
     def find(self, key):
-        """Reference ID, original director ID or URL -> catalog record, or None."""
+        """Reference ID, original ID or URL -> catalog record, or None."""
         if key in self.by_id:
             return self.by_id[key]
         for r in self.catalog["references"]:
@@ -249,7 +272,7 @@ class Library:
         r = self.find(key)
         if r is None:
             raise ReferenceNotFound(
-                f"{key!r} is not in the reference catalog. Add the URL to REFERENCES.md in {self.root} and run "
+                f"{key!r} is not in the reference catalog. Add the URL to INBOX.md in {self.root} and run "
                 f"`python3 scripts/refs.py intake --fetch-metadata` there; consumers must not download it themselves.")
         return r
 

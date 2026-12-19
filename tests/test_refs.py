@@ -50,7 +50,7 @@ class LibraryTest(unittest.TestCase):
         self.root = self.sib / "thePlotMarginsReferences"
         nar = self.sib / "thePlotMarginsNarrative"
         (self.root / "catalog").mkdir(parents=True)
-        (self.root / "REFERENCES.md").write_text(
+        (self.root / "INBOX.md").write_text(
             "# References\n\n## Intake\n\nhttps://www.facebook.com/share/r/AAA\nhttps://www.facebook.com/share/r/BBB/\n"
             "https://www.facebook.com/share/r/CCC\n", encoding="utf-8")
         subprocess.run(["git", "init", "-q", str(nar)], check=True)
@@ -90,6 +90,29 @@ class LibraryTest(unittest.TestCase):
         return json.loads((self.root / "catalog/migrations/2026-12-12-director-import.json").read_text("utf-8"))
 
     # --- import, integrity, idempotence ---
+
+    def test_narration_reuses_words_without_video(self):
+        self.migrate()
+        folder = self.root / "media" / A
+        (folder / "video.mp4").rename(folder / "hidden")
+        result = self.refs("sync", A, "--narration")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "research" / A / "narration.txt").read_text(), "Hello")
+        self.assertFalse((folder / "video.mp4").exists())
+
+    def test_archive(self):
+        self.migrate()
+        inbox = self.root / "INBOX.md"
+        pending = "https://example.org/pending — keep"
+        original = inbox.read_text().replace("AAA", "AAA — note")
+        inbox.write_text(original + pending)
+        self.refs("archive")
+        library = self.root / "LIBRARY.md"
+        self.assertEqual(library.read_text().splitlines()[-3:], original.splitlines()[-3:])
+        self.assertEqual(inbox.read_text().splitlines()[-1], pending)
+        before = library.read_bytes()
+        self.refs("archive")
+        self.assertEqual(before, library.read_bytes())
 
     def test_import_copies_verified_and_keeps_originals(self):
         self.migrate()

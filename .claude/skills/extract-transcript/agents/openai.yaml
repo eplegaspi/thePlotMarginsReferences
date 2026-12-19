@@ -1,0 +1,3 @@
+interface:
+  display_name: "Extract Transcript"
+  short_description: "Extract captions or transcribe spoken narration"

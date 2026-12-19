@@ -1,0 +1,797 @@
+{
+  "collection": "ridiculous-story",
+  "entries": [
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703024247081291040/source.mp4",
+      "new_path": "media/tiktok-7703024247081291040/video.mp4",
+      "source_bytes": 18082636,
+      "source_sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+      "dest_sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+      "reference_id": "tiktok-7703024247081291040",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703024247081291040/transcript.json",
+      "new_path": "media/tiktok-7703024247081291040/transcript.json",
+      "source_bytes": 36508,
+      "source_sha256": "c2cf4555291b309212e1d73d551e79697452b590657afc4eb08917fb675daef7",
+      "dest_sha256": "c2cf4555291b309212e1d73d551e79697452b590657afc4eb08917fb675daef7",
+      "reference_id": "tiktok-7703024247081291040",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703024247081291040/info.json",
+      "new_path": "media/tiktok-7703024247081291040/source.json",
+      "source_bytes": 606,
+      "source_sha256": "6b5ccd16dae112a0beb6d096bf8530702269ee16ee7b06f255d8b4a1d86f2845",
+      "dest_sha256": "6b5ccd16dae112a0beb6d096bf8530702269ee16ee7b06f255d8b4a1d86f2845",
+      "reference_id": "tiktok-7703024247081291040",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703024247081291040/measures.json",
+      "new_path": "media/tiktok-7703024247081291040/measures.json",
+      "source_bytes": 5265,
+      "source_sha256": "07460487f34fca349c72eb2a8c70c463d9fc3ea84a590db4bed6de49fb571d39",
+      "dest_sha256": "07460487f34fca349c72eb2a8c70c463d9fc3ea84a590db4bed6de49fb571d39",
+      "reference_id": "tiktok-7703024247081291040",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703332734629924128/source.mp4",
+      "new_path": "media/tiktok-7703332734629924128/video.mp4",
+      "source_bytes": 20684293,
+      "source_sha256": "a17890a7c53f7543e7ac516a2335db826ecab9f65ff4cc17a48aa8c3e0323c57",
+      "dest_sha256": "a17890a7c53f7543e7ac516a2335db826ecab9f65ff4cc17a48aa8c3e0323c57",
+      "reference_id": "tiktok-7703332734629924128",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703332734629924128/transcript.json",
+      "new_path": "media/tiktok-7703332734629924128/transcript.json",
+      "source_bytes": 37782,
+      "source_sha256": "5002788b6f2dd2b44cfb76ae4e31fc14aa446c3c92f4f391ef0bf71ca2996d87",
+      "dest_sha256": "5002788b6f2dd2b44cfb76ae4e31fc14aa446c3c92f4f391ef0bf71ca2996d87",
+      "reference_id": "tiktok-7703332734629924128",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703332734629924128/info.json",
+      "new_path": "media/tiktok-7703332734629924128/source.json",
+      "source_bytes": 617,
+      "source_sha256": "eb799c5091102f5e40fbe2dbbc7fa204d264674a8fea264b266e7512e4b96b1c",
+      "dest_sha256": "eb799c5091102f5e40fbe2dbbc7fa204d264674a8fea264b266e7512e4b96b1c",
+      "reference_id": "tiktok-7703332734629924128",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703332734629924128/measures.json",
+      "new_path": "media/tiktok-7703332734629924128/measures.json",
+      "source_bytes": 5086,
+      "source_sha256": "14a818a533cd2dadce00a735265b8d558958ce96db846da702b6743e2418190f",
+      "dest_sha256": "14a818a533cd2dadce00a735265b8d558958ce96db846da702b6743e2418190f",
+      "reference_id": "tiktok-7703332734629924128",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703557612477910305/source.mp4",
+      "new_path": "media/tiktok-7703557612477910305/video.mp4",
+      "source_bytes": 22198780,
+      "source_sha256": "e00e4b81fb0a4e94da298469ea4d782f35710c3470cd82d449940a5c756047cc",
+      "dest_sha256": "e00e4b81fb0a4e94da298469ea4d782f35710c3470cd82d449940a5c756047cc",
+      "reference_id": "tiktok-7703557612477910305",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703557612477910305/transcript.json",
+      "new_path": "media/tiktok-7703557612477910305/transcript.json",
+      "source_bytes": 41714,
+      "source_sha256": "b1eef50847423135408ed5668863805cf564a065117c390f0a04b6c4594b1140",
+      "dest_sha256": "b1eef50847423135408ed5668863805cf564a065117c390f0a04b6c4594b1140",
+      "reference_id": "tiktok-7703557612477910305",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703557612477910305/info.json",
+      "new_path": "media/tiktok-7703557612477910305/source.json",
+      "source_bytes": 594,
+      "source_sha256": "17002ef43b135ef468f00e66f5d115664ae21e8c1300553f7be8547e92bb94b5",
+      "dest_sha256": "17002ef43b135ef468f00e66f5d115664ae21e8c1300553f7be8547e92bb94b5",
+      "reference_id": "tiktok-7703557612477910305",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7703557612477910305/measures.json",
+      "new_path": "media/tiktok-7703557612477910305/measures.json",
+      "source_bytes": 5485,
+      "source_sha256": "35d79e313844ea30dc5c46ce82982ab71e5280f5b921e55710996e8f4a6f9c94",
+      "dest_sha256": "35d79e313844ea30dc5c46ce82982ab71e5280f5b921e55710996e8f4a6f9c94",
+      "reference_id": "tiktok-7703557612477910305",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704102508859264289/source.mp4",
+      "new_path": "media/tiktok-7704102508859264289/video.mp4",
+      "source_bytes": 16814143,
+      "source_sha256": "1e2774dc1f7224d14bd789daeed9e46897c044004dd8e0c6cbee1e8145580644",
+      "dest_sha256": "1e2774dc1f7224d14bd789daeed9e46897c044004dd8e0c6cbee1e8145580644",
+      "reference_id": "tiktok-7704102508859264289",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704102508859264289/transcript.json",
+      "new_path": "media/tiktok-7704102508859264289/transcript.json",
+      "source_bytes": 39958,
+      "source_sha256": "8beba94b7eb9f3ecc1b82279cd1950930147cefa76cab9971852ffd7f485190b",
+      "dest_sha256": "8beba94b7eb9f3ecc1b82279cd1950930147cefa76cab9971852ffd7f485190b",
+      "reference_id": "tiktok-7704102508859264289",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704102508859264289/info.json",
+      "new_path": "media/tiktok-7704102508859264289/source.json",
+      "source_bytes": 610,
+      "source_sha256": "9a3aa00f1f11c8eb9e0a448b7e1fe860c383a24df38adc5d2cf35491fafc8f6e",
+      "dest_sha256": "9a3aa00f1f11c8eb9e0a448b7e1fe860c383a24df38adc5d2cf35491fafc8f6e",
+      "reference_id": "tiktok-7704102508859264289",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704102508859264289/measures.json",
+      "new_path": "media/tiktok-7704102508859264289/measures.json",
+      "source_bytes": 5368,
+      "source_sha256": "ba3f78c37162c9308243b0a4fbd4843765e81550c45ab8a5f9c6205e0bfdb0c7",
+      "dest_sha256": "ba3f78c37162c9308243b0a4fbd4843765e81550c45ab8a5f9c6205e0bfdb0c7",
+      "reference_id": "tiktok-7704102508859264289",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704795245535350049/source.mp4",
+      "new_path": "media/tiktok-7704795245535350049/video.mp4",
+      "source_bytes": 23077104,
+      "source_sha256": "e7113804bb2e1490b0b0a38e2772bee38ff70825a67a7552bd9866bb7b656646",
+      "dest_sha256": "e7113804bb2e1490b0b0a38e2772bee38ff70825a67a7552bd9866bb7b656646",
+      "reference_id": "tiktok-7704795245535350049",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704795245535350049/transcript.json",
+      "new_path": "media/tiktok-7704795245535350049/transcript.json",
+      "source_bytes": 48063,
+      "source_sha256": "07445d8ee3f119977fd47c070e7b782a6eb81833e3cb7605b05ce09c2158e969",
+      "dest_sha256": "07445d8ee3f119977fd47c070e7b782a6eb81833e3cb7605b05ce09c2158e969",
+      "reference_id": "tiktok-7704795245535350049",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704795245535350049/info.json",
+      "new_path": "media/tiktok-7704795245535350049/source.json",
+      "source_bytes": 587,
+      "source_sha256": "6558c42a7296c48223e85bd98d8a7700620f41521e772471de570c33c6257dc4",
+      "dest_sha256": "6558c42a7296c48223e85bd98d8a7700620f41521e772471de570c33c6257dc4",
+      "reference_id": "tiktok-7704795245535350049",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7704795245535350049/measures.json",
+      "new_path": "media/tiktok-7704795245535350049/measures.json",
+      "source_bytes": 6270,
+      "source_sha256": "bc61a5b51bb2d4d50cd66727bc36688c4f7d26f13711a5121b642359a248d583",
+      "dest_sha256": "bc61a5b51bb2d4d50cd66727bc36688c4f7d26f13711a5121b642359a248d583",
+      "reference_id": "tiktok-7704795245535350049",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7705390647926213921/source.mp4",
+      "new_path": "media/tiktok-7705390647926213921/video.mp4",
+      "source_bytes": 15620435,
+      "source_sha256": "13bc694ea0d0ecace1c22fa54ab1a4a8dfebc0443d89cb86b3314182a3fa35c0",
+      "dest_sha256": "13bc694ea0d0ecace1c22fa54ab1a4a8dfebc0443d89cb86b3314182a3fa35c0",
+      "reference_id": "tiktok-7705390647926213921",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7705390647926213921/transcript.json",
+      "new_path": "media/tiktok-7705390647926213921/transcript.json",
+      "source_bytes": 47291,
+      "source_sha256": "f97cc664ebfe2aafbdaa1a750f345428bcf9a8c30d42baa3ab6912c4ff8bf352",
+      "dest_sha256": "f97cc664ebfe2aafbdaa1a750f345428bcf9a8c30d42baa3ab6912c4ff8bf352",
+      "reference_id": "tiktok-7705390647926213921",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7705390647926213921/info.json",
+      "new_path": "media/tiktok-7705390647926213921/source.json",
+      "source_bytes": 592,
+      "source_sha256": "db012e5ad3d76d267295727c8907312b0ca8ff3dad96d47a61bbe9ed66962d0d",
+      "dest_sha256": "db012e5ad3d76d267295727c8907312b0ca8ff3dad96d47a61bbe9ed66962d0d",
+      "reference_id": "tiktok-7705390647926213921",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7705390647926213921/measures.json",
+      "new_path": "media/tiktok-7705390647926213921/measures.json",
+      "source_bytes": 5996,
+      "source_sha256": "8e794f40fbc896d310a8149d90f4eb826f006d8be5cc39c0c054f62aff182a4c",
+      "dest_sha256": "8e794f40fbc896d310a8149d90f4eb826f006d8be5cc39c0c054f62aff182a4c",
+      "reference_id": "tiktok-7705390647926213921",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7706894821323033889/source.mp4",
+      "new_path": "media/tiktok-7706894821323033889/video.mp4",
+      "source_bytes": 15660838,
+      "source_sha256": "699e8de949f8c5abc9cf5c4b7a978580be1fb1c31d83d13f3b625ea42cc277e9",
+      "dest_sha256": "699e8de949f8c5abc9cf5c4b7a978580be1fb1c31d83d13f3b625ea42cc277e9",
+      "reference_id": "tiktok-7706894821323033889",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7706894821323033889/transcript.json",
+      "new_path": "media/tiktok-7706894821323033889/transcript.json",
+      "source_bytes": 35588,
+      "source_sha256": "c4b930f9189dc78d1b0319513b569b1bd9b75f67538c36dd33bef53cb2382b01",
+      "dest_sha256": "c4b930f9189dc78d1b0319513b569b1bd9b75f67538c36dd33bef53cb2382b01",
+      "reference_id": "tiktok-7706894821323033889",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7706894821323033889/info.json",
+      "new_path": "media/tiktok-7706894821323033889/source.json",
+      "source_bytes": 640,
+      "source_sha256": "de62d22a262cdbfdcf65d6289652a667146d7a342457f0a6af6225a74fba4b3f",
+      "dest_sha256": "de62d22a262cdbfdcf65d6289652a667146d7a342457f0a6af6225a74fba4b3f",
+      "reference_id": "tiktok-7706894821323033889",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7706894821323033889/measures.json",
+      "new_path": "media/tiktok-7706894821323033889/measures.json",
+      "source_bytes": 4348,
+      "source_sha256": "b17a791de19b40eb3670e5f4770ad2d3f5c831278c7bc56703a2afe430e4bec8",
+      "dest_sha256": "b17a791de19b40eb3670e5f4770ad2d3f5c831278c7bc56703a2afe430e4bec8",
+      "reference_id": "tiktok-7706894821323033889",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707085218670185760/source.mp4",
+      "new_path": "media/tiktok-7707085218670185760/video.mp4",
+      "source_bytes": 25688571,
+      "source_sha256": "fa00620f5467223955dfee0c5a102eada06e5d6e42e1a230ea73062a2089d1c9",
+      "dest_sha256": "fa00620f5467223955dfee0c5a102eada06e5d6e42e1a230ea73062a2089d1c9",
+      "reference_id": "tiktok-7707085218670185760",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707085218670185760/transcript.json",
+      "new_path": "media/tiktok-7707085218670185760/transcript.json",
+      "source_bytes": 41192,
+      "source_sha256": "8e956dfd226cad2ed7b28f6479ff4357cc1aa1153fc45c7595ccb5b937855437",
+      "dest_sha256": "8e956dfd226cad2ed7b28f6479ff4357cc1aa1153fc45c7595ccb5b937855437",
+      "reference_id": "tiktok-7707085218670185760",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707085218670185760/info.json",
+      "new_path": "media/tiktok-7707085218670185760/source.json",
+      "source_bytes": 645,
+      "source_sha256": "d1f550ee7198443adf1da2a979c81e22bf1faddb55c981ac0c223b151800afa9",
+      "dest_sha256": "d1f550ee7198443adf1da2a979c81e22bf1faddb55c981ac0c223b151800afa9",
+      "reference_id": "tiktok-7707085218670185760",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707085218670185760/measures.json",
+      "new_path": "media/tiktok-7707085218670185760/measures.json",
+      "source_bytes": 5392,
+      "source_sha256": "f7cd24e4cb24632e6602968f0490b16bb5518657e99268aacea513724bc60817",
+      "dest_sha256": "f7cd24e4cb24632e6602968f0490b16bb5518657e99268aacea513724bc60817",
+      "reference_id": "tiktok-7707085218670185760",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707395253933706528/source.mp4",
+      "new_path": "media/tiktok-7707395253933706528/video.mp4",
+      "source_bytes": 26371119,
+      "source_sha256": "d69f7f1efd43bf0009dd71439d3dfd2e914aec8bc1d06b010ea8940092712df1",
+      "dest_sha256": "d69f7f1efd43bf0009dd71439d3dfd2e914aec8bc1d06b010ea8940092712df1",
+      "reference_id": "tiktok-7707395253933706528",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707395253933706528/transcript.json",
+      "new_path": "media/tiktok-7707395253933706528/transcript.json",
+      "source_bytes": 42489,
+      "source_sha256": "900d110766eb38afa2b16b06716f14e2e443ff84a01f23347edda656040aaafa",
+      "dest_sha256": "900d110766eb38afa2b16b06716f14e2e443ff84a01f23347edda656040aaafa",
+      "reference_id": "tiktok-7707395253933706528",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707395253933706528/info.json",
+      "new_path": "media/tiktok-7707395253933706528/source.json",
+      "source_bytes": 636,
+      "source_sha256": "5dfdb3fb1fff1ea3bf32500cb5dfd922e96bc8e4f3f00032f484364581bc22f2",
+      "dest_sha256": "5dfdb3fb1fff1ea3bf32500cb5dfd922e96bc8e4f3f00032f484364581bc22f2",
+      "reference_id": "tiktok-7707395253933706528",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7707395253933706528/measures.json",
+      "new_path": "media/tiktok-7707395253933706528/measures.json",
+      "source_bytes": 5309,
+      "source_sha256": "f33de80bed9b8e6cf961c29bbae677a0485f6d454ae7d58380d534451353f6a8",
+      "dest_sha256": "f33de80bed9b8e6cf961c29bbae677a0485f6d454ae7d58380d534451353f6a8",
+      "reference_id": "tiktok-7707395253933706528",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708306487327706401/source.mp4",
+      "new_path": "media/tiktok-7708306487327706401/video.mp4",
+      "source_bytes": 8708367,
+      "source_sha256": "3de4f3a713c4069051cde169fec87bf35453aae06a1471eaa3794df4580b63f6",
+      "dest_sha256": "3de4f3a713c4069051cde169fec87bf35453aae06a1471eaa3794df4580b63f6",
+      "reference_id": "tiktok-7708306487327706401",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708306487327706401/transcript.json",
+      "new_path": "media/tiktok-7708306487327706401/transcript.json",
+      "source_bytes": 48686,
+      "source_sha256": "e3fcf8f2f6477f90d711e09aff6a5e4a064594f88bd5a30a2da5c46ef6101bda",
+      "dest_sha256": "e3fcf8f2f6477f90d711e09aff6a5e4a064594f88bd5a30a2da5c46ef6101bda",
+      "reference_id": "tiktok-7708306487327706401",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708306487327706401/info.json",
+      "new_path": "media/tiktok-7708306487327706401/source.json",
+      "source_bytes": 641,
+      "source_sha256": "d12eb9453e73ec75b7c6f550ee98b92a87e11e29419211f1a70e73caea303538",
+      "dest_sha256": "d12eb9453e73ec75b7c6f550ee98b92a87e11e29419211f1a70e73caea303538",
+      "reference_id": "tiktok-7708306487327706401",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708306487327706401/measures.json",
+      "new_path": "media/tiktok-7708306487327706401/measures.json",
+      "source_bytes": 5736,
+      "source_sha256": "331ea193d857a590c63abf02da5c88b004e57d9e5a90769c2a521b9ad3c582ff",
+      "dest_sha256": "331ea193d857a590c63abf02da5c88b004e57d9e5a90769c2a521b9ad3c582ff",
+      "reference_id": "tiktok-7708306487327706401",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708677016832199968/source.mp4",
+      "new_path": "media/tiktok-7708677016832199968/video.mp4",
+      "source_bytes": 11257077,
+      "source_sha256": "319d66869547bb076c178cc73b17538123a2b10dc5a3dd83e428c2644424a7cf",
+      "dest_sha256": "319d66869547bb076c178cc73b17538123a2b10dc5a3dd83e428c2644424a7cf",
+      "reference_id": "tiktok-7708677016832199968",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708677016832199968/transcript.json",
+      "new_path": "media/tiktok-7708677016832199968/transcript.json",
+      "source_bytes": 39941,
+      "source_sha256": "d825d5922da700154608a0c8948b7514e33a98c1b8c2989bb508906cfb5b97d5",
+      "dest_sha256": "d825d5922da700154608a0c8948b7514e33a98c1b8c2989bb508906cfb5b97d5",
+      "reference_id": "tiktok-7708677016832199968",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708677016832199968/info.json",
+      "new_path": "media/tiktok-7708677016832199968/source.json",
+      "source_bytes": 633,
+      "source_sha256": "512dadfc2e51f1fa50962be5f424e1f7667d929ad1b55fa9bb8a59b51c5dd6ed",
+      "dest_sha256": "512dadfc2e51f1fa50962be5f424e1f7667d929ad1b55fa9bb8a59b51c5dd6ed",
+      "reference_id": "tiktok-7708677016832199968",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708677016832199968/measures.json",
+      "new_path": "media/tiktok-7708677016832199968/measures.json",
+      "source_bytes": 5396,
+      "source_sha256": "98d348d8e4e10d90550a6eb8be832b6f906d6b5ffea1505187b28abdf6ff3b90",
+      "dest_sha256": "98d348d8e4e10d90550a6eb8be832b6f906d6b5ffea1505187b28abdf6ff3b90",
+      "reference_id": "tiktok-7708677016832199968",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708893370877250849/source.mp4",
+      "new_path": "media/tiktok-7708893370877250849/video.mp4",
+      "source_bytes": 12739886,
+      "source_sha256": "09edc8ef62a9ebe4fca875a6b5d5edca91dcaf921e8917813d383c77e62b0b88",
+      "dest_sha256": "09edc8ef62a9ebe4fca875a6b5d5edca91dcaf921e8917813d383c77e62b0b88",
+      "reference_id": "tiktok-7708893370877250849",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708893370877250849/transcript.json",
+      "new_path": "media/tiktok-7708893370877250849/transcript.json",
+      "source_bytes": 41424,
+      "source_sha256": "980cdd2c60fb3522dd84d17d09c7618495cfc77e89fd41379b377d832c57230b",
+      "dest_sha256": "980cdd2c60fb3522dd84d17d09c7618495cfc77e89fd41379b377d832c57230b",
+      "reference_id": "tiktok-7708893370877250849",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708893370877250849/info.json",
+      "new_path": "media/tiktok-7708893370877250849/source.json",
+      "source_bytes": 647,
+      "source_sha256": "89df630fb9a92a6a9d39ac2d572d3b7cd625b39d45479fef56575661365023e0",
+      "dest_sha256": "89df630fb9a92a6a9d39ac2d572d3b7cd625b39d45479fef56575661365023e0",
+      "reference_id": "tiktok-7708893370877250849",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7708893370877250849/measures.json",
+      "new_path": "media/tiktok-7708893370877250849/measures.json",
+      "source_bytes": 4769,
+      "source_sha256": "8faa689895a6cc67848b9ac0911e8d045dffa7f724624bb73f57f0853d431ee5",
+      "dest_sha256": "8faa689895a6cc67848b9ac0911e8d045dffa7f724624bb73f57f0853d431ee5",
+      "reference_id": "tiktok-7708893370877250849",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7709378871094807841/source.mp4",
+      "new_path": "media/tiktok-7709378871094807841/video.mp4",
+      "source_bytes": 10234786,
+      "source_sha256": "e34f4f0e38d7dbd9902e63b3eabbc3ea381b942a1f0bd6a17753062b7d0df950",
+      "dest_sha256": "e34f4f0e38d7dbd9902e63b3eabbc3ea381b942a1f0bd6a17753062b7d0df950",
+      "reference_id": "tiktok-7709378871094807841",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7709378871094807841/transcript.json",
+      "new_path": "media/tiktok-7709378871094807841/transcript.json",
+      "source_bytes": 44888,
+      "source_sha256": "8a4845a0f089dc08aa2e2152776ee666d267633f9f6dac054798b7eab829c5ca",
+      "dest_sha256": "8a4845a0f089dc08aa2e2152776ee666d267633f9f6dac054798b7eab829c5ca",
+      "reference_id": "tiktok-7709378871094807841",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7709378871094807841/info.json",
+      "new_path": "media/tiktok-7709378871094807841/source.json",
+      "source_bytes": 631,
+      "source_sha256": "bc6a8ba07f4c67750580624f0969d3ac3e51653b5bb0dba34c6ba66715cc44cf",
+      "dest_sha256": "bc6a8ba07f4c67750580624f0969d3ac3e51653b5bb0dba34c6ba66715cc44cf",
+      "reference_id": "tiktok-7709378871094807841",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7709378871094807841/measures.json",
+      "new_path": "media/tiktok-7709378871094807841/measures.json",
+      "source_bytes": 6202,
+      "source_sha256": "8c3a9af5e5362d74624b4a11a9410438fde4ff3c19d665105c2ec63f6a2541f0",
+      "dest_sha256": "8c3a9af5e5362d74624b4a11a9410438fde4ff3c19d665105c2ec63f6a2541f0",
+      "reference_id": "tiktok-7709378871094807841",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7710141043781471520/source.mp4",
+      "new_path": "media/tiktok-7710141043781471520/video.mp4",
+      "source_bytes": 8736293,
+      "source_sha256": "a782db610c801ad0fe1e38dfba014cc15702f74ea1c5ed71c7b25c1687c0d4ff",
+      "dest_sha256": "a782db610c801ad0fe1e38dfba014cc15702f74ea1c5ed71c7b25c1687c0d4ff",
+      "reference_id": "tiktok-7710141043781471520",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7710141043781471520/transcript.json",
+      "new_path": "media/tiktok-7710141043781471520/transcript.json",
+      "source_bytes": 36278,
+      "source_sha256": "6aea5404a2c2a049d92a71a5db59027136187970dceefe150b83e1d65e1ee887",
+      "dest_sha256": "6aea5404a2c2a049d92a71a5db59027136187970dceefe150b83e1d65e1ee887",
+      "reference_id": "tiktok-7710141043781471520",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7710141043781471520/info.json",
+      "new_path": "media/tiktok-7710141043781471520/source.json",
+      "source_bytes": 643,
+      "source_sha256": "6918c88933c50971ad577bb5768e550fcab3be36b620aea58bb4082cabe32ef8",
+      "dest_sha256": "6918c88933c50971ad577bb5768e550fcab3be36b620aea58bb4082cabe32ef8",
+      "reference_id": "tiktok-7710141043781471520",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7710141043781471520/measures.json",
+      "new_path": "media/tiktok-7710141043781471520/measures.json",
+      "source_bytes": 5616,
+      "source_sha256": "14a76c0fc5f37fffc13fade945b61ade7fe7163e036f4fff5b07b1d35c34fb65",
+      "dest_sha256": "14a76c0fc5f37fffc13fade945b61ade7fe7163e036f4fff5b07b1d35c34fb65",
+      "reference_id": "tiktok-7710141043781471520",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7711764636965588257/source.mp4",
+      "new_path": "media/tiktok-7711764636965588257/video.mp4",
+      "source_bytes": 27841175,
+      "source_sha256": "293fd6cbd60551ed10b0f82b3412ef6b64d3d13c958732908e715fec356cb7b4",
+      "dest_sha256": "293fd6cbd60551ed10b0f82b3412ef6b64d3d13c958732908e715fec356cb7b4",
+      "reference_id": "tiktok-7711764636965588257",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7711764636965588257/transcript.json",
+      "new_path": "media/tiktok-7711764636965588257/transcript.json",
+      "source_bytes": 42996,
+      "source_sha256": "3c496d734d48084e55967e52f1d27eef2db947545c4aeb129bcf3f805abcaacd",
+      "dest_sha256": "3c496d734d48084e55967e52f1d27eef2db947545c4aeb129bcf3f805abcaacd",
+      "reference_id": "tiktok-7711764636965588257",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7711764636965588257/info.json",
+      "new_path": "media/tiktok-7711764636965588257/source.json",
+      "source_bytes": 643,
+      "source_sha256": "2e26302eb0919fdb130a6e2989f10d17fcec9faf3cd57c0bd5c332e02ce6ba34",
+      "dest_sha256": "2e26302eb0919fdb130a6e2989f10d17fcec9faf3cd57c0bd5c332e02ce6ba34",
+      "reference_id": "tiktok-7711764636965588257",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7711764636965588257/measures.json",
+      "new_path": "media/tiktok-7711764636965588257/measures.json",
+      "source_bytes": 5161,
+      "source_sha256": "52b52f34b4e932d350b2ba620ffdc187e07abcd949c82761eb89150966f8cc11",
+      "dest_sha256": "52b52f34b4e932d350b2ba620ffdc187e07abcd949c82761eb89150966f8cc11",
+      "reference_id": "tiktok-7711764636965588257",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7714320861334981921/source.mp4",
+      "new_path": "media/tiktok-7714320861334981921/video.mp4",
+      "source_bytes": 29543021,
+      "source_sha256": "9c341ddd94ecbea678d1650f9512b701a772d81877658cb72c3dabbfdc578572",
+      "dest_sha256": "9c341ddd94ecbea678d1650f9512b701a772d81877658cb72c3dabbfdc578572",
+      "reference_id": "tiktok-7714320861334981921",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7714320861334981921/transcript.json",
+      "new_path": "media/tiktok-7714320861334981921/transcript.json",
+      "source_bytes": 42614,
+      "source_sha256": "8d9552ef016d0ae55a11c91b7a0ffec0422c6a277e5cb86da0faa1916b87bd46",
+      "dest_sha256": "8d9552ef016d0ae55a11c91b7a0ffec0422c6a277e5cb86da0faa1916b87bd46",
+      "reference_id": "tiktok-7714320861334981921",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7714320861334981921/info.json",
+      "new_path": "media/tiktok-7714320861334981921/source.json",
+      "source_bytes": 638,
+      "source_sha256": "44c84ee051e1e3983c341aee4b1afae413db6265752e6695985e764bc73a0785",
+      "dest_sha256": "44c84ee051e1e3983c341aee4b1afae413db6265752e6695985e764bc73a0785",
+      "reference_id": "tiktok-7714320861334981921",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7714320861334981921/measures.json",
+      "new_path": "media/tiktok-7714320861334981921/measures.json",
+      "source_bytes": 4950,
+      "source_sha256": "301e683e0a0bc6dd0e737e520cbd2e7295cdc10b2be116dac0b90d308a35eed9",
+      "dest_sha256": "301e683e0a0bc6dd0e737e520cbd2e7295cdc10b2be116dac0b90d308a35eed9",
+      "reference_id": "tiktok-7714320861334981921",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7716897529157242145/source.mp4",
+      "new_path": "media/tiktok-7716897529157242145/video.mp4",
+      "source_bytes": 19904193,
+      "source_sha256": "771558e1ee4caed523240b6d14713fd0714279e5a7e8c936b41d436c6e0da611",
+      "dest_sha256": "771558e1ee4caed523240b6d14713fd0714279e5a7e8c936b41d436c6e0da611",
+      "reference_id": "tiktok-7716897529157242145",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7716897529157242145/transcript.json",
+      "new_path": "media/tiktok-7716897529157242145/transcript.json",
+      "source_bytes": 49304,
+      "source_sha256": "3d67c49b3c88b63b1bb4ba32cb1c635edf68d7db923efd883f90a025caa76ce7",
+      "dest_sha256": "3d67c49b3c88b63b1bb4ba32cb1c635edf68d7db923efd883f90a025caa76ce7",
+      "reference_id": "tiktok-7716897529157242145",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7716897529157242145/info.json",
+      "new_path": "media/tiktok-7716897529157242145/source.json",
+      "source_bytes": 627,
+      "source_sha256": "cc8d8abcc58de2642d4f8096e9a6c6a44582a77532f36bfc4c7b4b891cc8da68",
+      "dest_sha256": "cc8d8abcc58de2642d4f8096e9a6c6a44582a77532f36bfc4c7b4b891cc8da68",
+      "reference_id": "tiktok-7716897529157242145",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7716897529157242145/measures.json",
+      "new_path": "media/tiktok-7716897529157242145/measures.json",
+      "source_bytes": 6155,
+      "source_sha256": "2dd20c5df97b7ae8de1542cbb3b6e51528790bb8f151192d1855fdce03c7ff37",
+      "dest_sha256": "2dd20c5df97b7ae8de1542cbb3b6e51528790bb8f151192d1855fdce03c7ff37",
+      "reference_id": "tiktok-7716897529157242145",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7717692830721871143/source.mp4",
+      "new_path": "media/tiktok-7717692830721871143/video.mp4",
+      "source_bytes": 28112020,
+      "source_sha256": "2f462a09109ec83f6c70e23b1da437cd46ce17c3e2b15ab7689eb497c947c3e2",
+      "dest_sha256": "2f462a09109ec83f6c70e23b1da437cd46ce17c3e2b15ab7689eb497c947c3e2",
+      "reference_id": "tiktok-7717692830721871143",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7717692830721871143/transcript.json",
+      "new_path": "media/tiktok-7717692830721871143/transcript.json",
+      "source_bytes": 42466,
+      "source_sha256": "c7f783cec33ff7be368e8c3c23a5de6c580f5f47cf0d5bd42c192c3bb9c5c882",
+      "dest_sha256": "c7f783cec33ff7be368e8c3c23a5de6c580f5f47cf0d5bd42c192c3bb9c5c882",
+      "reference_id": "tiktok-7717692830721871143",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7717692830721871143/info.json",
+      "new_path": "media/tiktok-7717692830721871143/source.json",
+      "source_bytes": 636,
+      "source_sha256": "4b7fc52b930985e50a35718413894cea12277159fca7d96623704ebc9af20a2b",
+      "dest_sha256": "4b7fc52b930985e50a35718413894cea12277159fca7d96623704ebc9af20a2b",
+      "reference_id": "tiktok-7717692830721871143",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7717692830721871143/measures.json",
+      "new_path": "media/tiktok-7717692830721871143/measures.json",
+      "source_bytes": 5611,
+      "source_sha256": "5f2b505f95d512f4074f83f9e9e4d6b2dc1b61b18d040a79fb9c91e6c75fa84b",
+      "dest_sha256": "5f2b505f95d512f4074f83f9e9e4d6b2dc1b61b18d040a79fb9c91e6c75fa84b",
+      "reference_id": "tiktok-7717692830721871143",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7718992887811231015/source.mp4",
+      "new_path": "media/tiktok-7718992887811231015/video.mp4",
+      "source_bytes": 23984063,
+      "source_sha256": "4d5981077fe217ec34e6159f15bc607a5bc28ad97c39abb9b1c1a987548bd4db",
+      "dest_sha256": "4d5981077fe217ec34e6159f15bc607a5bc28ad97c39abb9b1c1a987548bd4db",
+      "reference_id": "tiktok-7718992887811231015",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7718992887811231015/transcript.json",
+      "new_path": "media/tiktok-7718992887811231015/transcript.json",
+      "source_bytes": 45668,
+      "source_sha256": "b13dd47723552add88a5741a9e69a10f03e823e3d127b6d409b4cf36ad8986a7",
+      "dest_sha256": "b13dd47723552add88a5741a9e69a10f03e823e3d127b6d409b4cf36ad8986a7",
+      "reference_id": "tiktok-7718992887811231015",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7718992887811231015/info.json",
+      "new_path": "media/tiktok-7718992887811231015/source.json",
+      "source_bytes": 636,
+      "source_sha256": "ce3805794bfb9c2040dc969133d5111d6d080ae093e08d53ff178d5db008d672",
+      "dest_sha256": "ce3805794bfb9c2040dc969133d5111d6d080ae093e08d53ff178d5db008d672",
+      "reference_id": "tiktok-7718992887811231015",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7718992887811231015/measures.json",
+      "new_path": "media/tiktok-7718992887811231015/measures.json",
+      "source_bytes": 5411,
+      "source_sha256": "4f34b7b39f0bb0056aef37625790c2643e0f1e5511b0c3e1e1adf1115abc2975",
+      "dest_sha256": "4f34b7b39f0bb0056aef37625790c2643e0f1e5511b0c3e1e1adf1115abc2975",
+      "reference_id": "tiktok-7718992887811231015",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719484317344304417/source.mp4",
+      "new_path": "media/tiktok-7719484317344304417/video.mp4",
+      "source_bytes": 34221508,
+      "source_sha256": "94061cc05643b48e836705a0ffdbc67c40833ed11b1e66af5e5e168047197771",
+      "dest_sha256": "94061cc05643b48e836705a0ffdbc67c40833ed11b1e66af5e5e168047197771",
+      "reference_id": "tiktok-7719484317344304417",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719484317344304417/transcript.json",
+      "new_path": "media/tiktok-7719484317344304417/transcript.json",
+      "source_bytes": 51278,
+      "source_sha256": "0812c0318e5f3b2941ceb59546ba5cf71e99475e43a7ffb0185aa79815cb9974",
+      "dest_sha256": "0812c0318e5f3b2941ceb59546ba5cf71e99475e43a7ffb0185aa79815cb9974",
+      "reference_id": "tiktok-7719484317344304417",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719484317344304417/info.json",
+      "new_path": "media/tiktok-7719484317344304417/source.json",
+      "source_bytes": 627,
+      "source_sha256": "a8ca741970014547672d1916973bd89104b649448099e38a662408fdd45f8e2c",
+      "dest_sha256": "a8ca741970014547672d1916973bd89104b649448099e38a662408fdd45f8e2c",
+      "reference_id": "tiktok-7719484317344304417",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719484317344304417/measures.json",
+      "new_path": "media/tiktok-7719484317344304417/measures.json",
+      "source_bytes": 7123,
+      "source_sha256": "430ba642130235218c640c76c6cdcf4023da4fd77906c00653559f8f6da8a24d",
+      "dest_sha256": "430ba642130235218c640c76c6cdcf4023da4fd77906c00653559f8f6da8a24d",
+      "reference_id": "tiktok-7719484317344304417",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719661567251352871/source.mp4",
+      "new_path": "media/tiktok-7719661567251352871/video.mp4",
+      "source_bytes": 28345722,
+      "source_sha256": "4ea69f2c5d2a879eabffcab65cb2d0272f0199568c358d687f62ddd8ec0e63ee",
+      "dest_sha256": "4ea69f2c5d2a879eabffcab65cb2d0272f0199568c358d687f62ddd8ec0e63ee",
+      "reference_id": "tiktok-7719661567251352871",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719661567251352871/transcript.json",
+      "new_path": "media/tiktok-7719661567251352871/transcript.json",
+      "source_bytes": 49436,
+      "source_sha256": "eb8d43f0e6a622d2ae7ee43c2e17424b70c277279b35437796fd6275eae4c236",
+      "dest_sha256": "eb8d43f0e6a622d2ae7ee43c2e17424b70c277279b35437796fd6275eae4c236",
+      "reference_id": "tiktok-7719661567251352871",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719661567251352871/info.json",
+      "new_path": "media/tiktok-7719661567251352871/source.json",
+      "source_bytes": 636,
+      "source_sha256": "bb6f25895e93a5a0ac3452986ebb3bbefb2d1040a872abbff96d65e2f9653a32",
+      "dest_sha256": "bb6f25895e93a5a0ac3452986ebb3bbefb2d1040a872abbff96d65e2f9653a32",
+      "reference_id": "tiktok-7719661567251352871",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7719661567251352871/measures.json",
+      "new_path": "media/tiktok-7719661567251352871/measures.json",
+      "source_bytes": 5614,
+      "source_sha256": "09e944383134cfdee633c7f02f9be50d809d5c31f86cb988cc7e3616bc399906",
+      "dest_sha256": "09e944383134cfdee633c7f02f9be50d809d5c31f86cb988cc7e3616bc399906",
+      "reference_id": "tiktok-7719661567251352871",
+      "role": "imported_measures"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7720099415423323425/source.mp4",
+      "new_path": "media/tiktok-7720099415423323425/video.mp4",
+      "source_bytes": 39756174,
+      "source_sha256": "486ca93dda3d2a5afb349df75c5d634ff59f6b80b15694ff46cf654133e1e316",
+      "dest_sha256": "486ca93dda3d2a5afb349df75c5d634ff59f6b80b15694ff46cf654133e1e316",
+      "reference_id": "tiktok-7720099415423323425",
+      "role": "video"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7720099415423323425/transcript.json",
+      "new_path": "media/tiktok-7720099415423323425/transcript.json",
+      "source_bytes": 54270,
+      "source_sha256": "77b056c5f12eaf7acb1ee12479ba5beb69b32dcebd67cc19ecce99cec631f9fc",
+      "dest_sha256": "77b056c5f12eaf7acb1ee12479ba5beb69b32dcebd67cc19ecce99cec631f9fc",
+      "reference_id": "tiktok-7720099415423323425",
+      "role": "transcript"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7720099415423323425/info.json",
+      "new_path": "media/tiktok-7720099415423323425/source.json",
+      "source_bytes": 628,
+      "source_sha256": "db68038ffc3247e9599d26932f1cde5b66d41fd1ed8c6eaf451458f3c1241a87",
+      "dest_sha256": "db68038ffc3247e9599d26932f1cde5b66d41fd1ed8c6eaf451458f3c1241a87",
+      "reference_id": "tiktok-7720099415423323425",
+      "role": "source_metadata"
+    },
+    {
+      "old_path": "thePlotMargins3D/researchlab/ridiculous-story/tiktok_7720099415423323425/measures.json",
+      "new_path": "media/tiktok-7720099415423323425/measures.json",
+      "source_bytes": 5833,
+      "source_sha256": "aee1551ac3b6860ddc70d721000ba21b2f6c696865933934d82b84f5a3bbba45",
+      "dest_sha256": "aee1551ac3b6860ddc70d721000ba21b2f6c696865933934d82b84f5a3bbba45",
+      "reference_id": "tiktok-7720099415423323425",
+      "role": "imported_measures"
+    }
+  ]
+}

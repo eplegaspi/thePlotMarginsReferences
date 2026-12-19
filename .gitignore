@@ -1,5 +1,7 @@
 # Credentials (never commit)
 .secrets/
+/.aws/
+/.codex/
 .env
 .env.*
 *.pem
@@ -12,7 +14,14 @@ cookies*.txt
 media/
 downloads/
 frames/
-*.mp4
+*.[mM][pP]4
+*.avi
+*.m4v
+*.mpeg
+*.mpg
+*.wmv
+*.flv
+*.ts.part
 *.mov
 *.mkv
 *.webm
@@ -22,6 +31,9 @@ frames/
 *.opus
 *.aac
 *.flac
+*.ogg
+*.aiff
+*.wma
 *.part
 *.ytdl
 *.jpg
@@ -30,6 +42,13 @@ frames/
 *.webp
 *.vtt
 *.srt
+*.ass
+*.ssa
+*.sbv
+*.ttml
+*.info.json
+*.transcript.txt
+*.transcript.json
 
 # Writer locks and temp files
 .locks/
@@ -38,7 +57,11 @@ frames/
 # Caches and temporary files
 .cache/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
 .venv/
 venv/
 node_modules/
@@ -53,3 +76,8 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local reports and transcript exports
+research/
+*.pdf
+/CHANNELS.txt

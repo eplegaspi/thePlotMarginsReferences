@@ -1,7 +1,7 @@
 """Central reference library CLI. Run from anywhere; the root is this repository unless --root or
-$PLOTMARGINS_REFERENCES_ROOT says otherwise.
+$VIDEO_RESEARCH_ROOT says otherwise.
 
-  intake   [--fetch-metadata]          REFERENCES.md -> catalog (offline by default: lists unknown URLs)
+  intake   [--fetch-metadata]          INBOX.md -> catalog (offline by default: lists unknown URLs)
   lookup   <id|url> [--path ROLE]      catalog record with live availability, or one absolute asset path
   status   [id ...]                    which assets are present locally
   sync     [id ...] [steps]            create missing local artifacts; skips verified ones
@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reflib  # noqa: E402
 
-# Same settings as thePlotMarginsNarrative scripts/process_media.py, so new artifacts match imported ones.
+# Keep preprocessing compatible with imported assets.
 WHISPER_MODEL = "large-v3-turbo-q5_0"
 VIDEO_FORMAT = "bv*+ba/b"
 
@@ -98,7 +98,7 @@ def set_asset(rec, asset):
 
 
 def intake_lines(root):
-    text = (root / "REFERENCES.md").read_text(encoding="utf-8")
+    text = (root / "INBOX.md").read_text(encoding="utf-8")
     text = text.split("## Intake", 1)[1] if "## Intake" in text else text
     for line in text.splitlines():
         m = re.match(r"\s*(https?://\S+)(?:\s+—\s+(.*))?", line)
@@ -108,15 +108,51 @@ def intake_lines(root):
 
 # ---------- commands ----------
 
+def cmd_archive(lib, args):
+    root = lib.root
+    inbox, library = root / "INBOX.md", root / "LIBRARY.md"
+    with reflib.Lock(root):
+        original = inbox.read_bytes()
+        header, marker, body = original.decode().partition("## Intake")
+        if not marker:
+            die("Missing ## Intake in INBOX.md")
+        ready, pending = [], []
+        for line in body.splitlines(keepends=True):
+            url = line.split()[0] if line.lstrip().startswith(("https://", "http://")) else None
+            ref = lib.find(url) if url else None
+            if ref and url in ref.get("intake_urls", []) and all(
+                (asset := lib.asset(ref, role)) and asset_integrity(root, asset)[0] == "present-verified"
+                for role in ("video", "audio", "transcript")
+            ):
+                ready.append(line)
+            else:
+                pending.append(line)
+        if ready:
+            prior = library.read_bytes() if library.exists() else b"# Library\n\n## Processed\n\n"
+            if inbox.read_bytes() != original:
+                die("Inbox changed during verification. Retry archive.")
+            # Publish the library first so interruption cannot lose a submission.
+            for path, data in ((library, prior + (b"" if prior.endswith(b"\n") else b"\n") + "".join(ready).encode()),
+                               (inbox, (header + marker + "".join(pending)).encode())):
+                tmp = root / ".locks" / (path.name + ".tmp")
+                tmp.write_bytes(data)
+                os.replace(tmp, path)
+        print(f"Archived {len(ready)} submissions")
+
+
 def cmd_intake(lib, args):
     root, today = lib.root, datetime.date.today().isoformat()
     unknown, known = [], 0
-    for url, note in intake_lines(root):
+    for url, note in ([(args.url, "")] if args.url else intake_lines(root)):
         r = lib.find(url)
         if r:
             known += 1
-            if url not in r.get("intake_urls", []):
-                update_record(root, r["id"], lambda rec: rec.setdefault("intake_urls", []).append(url))
+            def add_alias(rec):
+                for field in ("intake_urls", "source_urls"):
+                    if url not in rec.setdefault(field, []):
+                        rec[field].append(url)
+            if any(url not in r.get(field, []) for field in ("intake_urls", "source_urls")):
+                update_record(root, r["id"], add_alias)
         else:
             unknown.append((url, note))
     print(f"intake: {known} known, {len(unknown)} not in catalog")
@@ -129,7 +165,7 @@ def cmd_intake(lib, args):
         return
     ytdlp = find_ytdlp(root)
     for url, note in unknown:
-        r = subprocess.run([ytdlp, "--skip-download", "--dump-json", "--no-warnings", url],
+        r = subprocess.run([ytdlp, "--no-playlist", "--skip-download", "--dump-json", "--no-warnings", url],
                            capture_output=True, text=True, timeout=180)
         if r.returncode != 0:
             print("  ERR ", url, (r.stderr.strip().splitlines() or ["yt-dlp failed"])[-1])
@@ -211,7 +247,7 @@ def cmd_verify(lib, args):
                 missing.append(f"{r['id']} {a['role']}")
             else:
                 bad.append(f"{r['id']} {a['role']}: {detail}")
-    unresolved = [u for u, _ in intake_lines(lib.root) if not lib.find(u)]
+    unresolved = [u for u in reflib.submitted_urls(lib.root) if not lib.find(u)]
     print(f"verified: {ok}  missing: {len(missing)}  mismatched: {len(bad)}  unresolved intake URLs: {len(unresolved)}")
     for line in bad:
         print("  MISMATCH", line)
@@ -223,69 +259,114 @@ def cmd_verify(lib, args):
         sys.exit(1)
 
 
+def export_narration(root, rid, asset):
+    if asset.get("properties",{}).get("review_status","").startswith("Unusable"):
+        die("No reliable spoken transcript available for "+rid)
+    source = rel_to_path(root, asset["path"])
+    transcript = reflib.read_transcript(source)
+    content = transcript.get("text")
+    if content is None:
+        content = " ".join(word["text"] for word in transcript["words"])
+    destination = root / "research" / rid / "narration.txt"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    tmp = root / ".locks" / f"{rid}.txt.tmp"
+    tmp.write_text(content, encoding="utf-8")
+    os.replace(tmp, destination)
+    print(f"Spoken transcript: {destination}")
+
+
 def cmd_sync(lib, args):
     root = lib.root
     refs = selected(lib, args.ids)
+    if args.narration:
+        if not args.ids or args.frames:
+            die("--narration requires explicit IDs or URLs and cannot be combined with --frames")
+        args.audio = args.transcribe = True
     model = None
+    failed = False
     for ref in refs:
         rid = ref["id"]
         mdir = root / "media" / rid
         with reflib.Lock(root, name=f"ref-{rid}"):
             ref = reflib.Library(root).get(rid)  # fresh copy under the per-reference lock
-            # video
-            va = lib.asset(ref, "video")
-            vstate = asset_integrity(root, va)[0] if va else "missing"
-            if vstate == "mismatch":
-                print(f"MISMATCH {rid} video: left untouched; investigate with `verify {rid}`")
-                continue
-            if vstate == "missing":
-                if not args.allow_download:
-                    print(f"MISSING  {rid} video (not downloaded: pass --allow-download for authorized, "
-                          f"accessible content)")
+            reuse_audio = False
+            if args.narration:
+                for role in ("transcript", "audio"):
+                    item = lib.asset(ref, role)
+                    state = asset_integrity(root, item)[0] if item else "missing"
+                    if state == "mismatch":
+                        die(f"{rid} {role} failed integrity verification")
+                    if state == "present-verified":
+                        break
+                    if (mdir / ("transcript.json" if role == "transcript" else "audio.wav")).exists():
+                        die(f"{rid} has uncatalogued {role}. Check it before continuing.")
+                if state == "present-verified":
+                    if role == "transcript":
+                        export_narration(root, rid, item)
+                        continue
+                    aa = item
+                    reuse_audio = True
+            if not reuse_audio:
+                # video
+                va = lib.asset(ref, "video")
+                vstate = asset_integrity(root, va)[0] if va else "missing"
+                if vstate == "mismatch":
+                    print(f"MISMATCH {rid} video: left untouched; investigate with `verify {rid}`")
+                    failed = True
                     continue
-                url = (ref.get("intake_urls") or ref.get("source_urls") or [None])[0]
-                mdir.mkdir(parents=True, exist_ok=True)
-                tmpdir = mdir / f".dl.tmp-{os.getpid()}"
-                tmpdir.mkdir(exist_ok=True)
-                r = subprocess.run([find_ytdlp(root), "--no-warnings", "-f", VIDEO_FORMAT, "--merge-output-format",
-                                    "mp4", "-o", str(tmpdir / "video.%(ext)s"), url], capture_output=True, text=True)
-                got = next(tmpdir.glob("video.*"), None)
-                if r.returncode != 0 or not got:
+                if vstate == "missing":
+                    if any(mdir.glob("video.*")):
+                        die(f"{rid} has an existing uncatalogued video. Check it before downloading.")
+                    if not args.allow_download:
+                        print(f"MISSING  {rid} video (not downloaded: pass --allow-download for authorized, "
+                              f"accessible content)")
+                        failed = True
+                        continue
+                    url = (ref.get("intake_urls") or ref.get("source_urls") or [None])[0]
+                    mdir.mkdir(parents=True, exist_ok=True)
+                    tmpdir = mdir / f".dl.tmp-{os.getpid()}"
+                    tmpdir.mkdir(exist_ok=True)
+                    r = subprocess.run([find_ytdlp(root), "--no-playlist", "--no-warnings", "-f", VIDEO_FORMAT, "--merge-output-format",
+                                        "mp4", "-o", str(tmpdir / "video.%(ext)s"), url], capture_output=True, text=True)
+                    got = next(tmpdir.glob("video.*"), None)
+                    if r.returncode != 0 or not got:
+                        shutil.rmtree(tmpdir, ignore_errors=True)
+                        print(f"ERR      {rid} download failed: {(r.stderr.strip().splitlines() or ['?'])[-1]}")
+                        failed = True
+                        continue
+                    dest = mdir / got.name
+                    os.replace(got, dest)
                     shutil.rmtree(tmpdir, ignore_errors=True)
-                    print(f"ERR      {rid} download failed: {(r.stderr.strip().splitlines() or ['?'])[-1]}")
-                    continue
-                dest = mdir / got.name
-                os.replace(got, dest)
-                shutil.rmtree(tmpdir, ignore_errors=True)
-                va = {"role": "video", "path": f"media/{rid}/{dest.name}", "sha256": reflib.sha256_file(dest),
-                      "bytes": dest.stat().st_size, "properties": reflib.ffprobe(dest),
-                      "provenance": {"origin": "downloaded", "source_url": url,
-                                     "date": datetime.date.today().isoformat(),
-                                     "produced_by": f"yt-dlp -f '{VIDEO_FORMAT}' --merge-output-format mp4"}}
-                update_record(root, rid, lambda rec, a=va: set_asset(rec, a))
-                print(f"OK       {rid} video downloaded")
-            video = rel_to_path(root, va["path"])
+                    va = {"role": "video", "path": f"media/{rid}/{dest.name}", "sha256": reflib.sha256_file(dest),
+                          "bytes": dest.stat().st_size, "properties": reflib.ffprobe(dest),
+                          "provenance": {"origin": "downloaded", "source_url": url,
+                                         "date": datetime.date.today().isoformat(),
+                                         "produced_by": f"yt-dlp -f '{VIDEO_FORMAT}' --merge-output-format mp4"}}
+                    update_record(root, rid, lambda rec, a=va: set_asset(rec, a))
+                    print(f"OK       {rid} video downloaded")
+                video = rel_to_path(root, va["path"])
 
-            # audio (16 kHz mono wav, as in Narrative)
-            aa = lib.asset(ref, "audio")
-            if args.audio and (not aa or asset_integrity(root, aa)[0] == "missing"):
-                wav = mdir / "audio.wav"
-                tmp = mdir / f".audio.tmp-{os.getpid()}.wav"
-                r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
-                                    "-ar", "16000", str(tmp)], capture_output=True, text=True)
-                if r.returncode != 0:
-                    tmp.unlink(missing_ok=True)
-                    print(f"ERR      {rid} ffmpeg audio: {r.stderr.strip()[-200:]}")
-                    continue
-                os.replace(tmp, wav)
-                aa = {"role": "audio", "path": f"media/{rid}/audio.wav", "sha256": reflib.sha256_file(wav),
-                      "bytes": wav.stat().st_size, "properties": reflib.ffprobe(wav),
-                      "provenance": {"origin": "derived", "from": va["path"], "date": datetime.date.today().isoformat(),
-                                     "produced_by": "ffmpeg -vn -ac 1 -ar 16000"}}
-                update_record(root, rid, lambda rec, a=aa: set_asset(rec, a))
-                print(f"OK       {rid} audio")
+                # audio (16 kHz mono wav)
+                aa = lib.asset(ref, "audio")
+                if args.audio and (not aa or asset_integrity(root, aa)[0] == "missing"):
+                    wav = mdir / "audio.wav"
+                    tmp = mdir / f".audio.tmp-{os.getpid()}.wav"
+                    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
+                                        "-ar", "16000", str(tmp)], capture_output=True, text=True)
+                    if r.returncode != 0:
+                        tmp.unlink(missing_ok=True)
+                        print(f"ERR      {rid} ffmpeg audio: {r.stderr.strip()[-200:]}")
+                        failed = True
+                        continue
+                    os.replace(tmp, wav)
+                    aa = {"role": "audio", "path": f"media/{rid}/audio.wav", "sha256": reflib.sha256_file(wav),
+                          "bytes": wav.stat().st_size, "properties": reflib.ffprobe(wav),
+                          "provenance": {"origin": "derived", "from": va["path"], "date": datetime.date.today().isoformat(),
+                                         "produced_by": "ffmpeg -vn -ac 1 -ar 16000"}}
+                    update_record(root, rid, lambda rec, a=aa: set_asset(rec, a))
+                    print(f"OK       {rid} audio")
 
-            # transcript (whisper.cpp word timestamps, same call as Narrative)
+            # transcript (whisper.cpp word timestamps)
             ta = lib.asset(ref, "transcript")
             if args.transcribe and (not ta or asset_integrity(root, ta)[0] == "missing"):
                 if not aa or asset_integrity(root, aa)[0] == "missing":
@@ -319,6 +400,9 @@ def cmd_sync(lib, args):
                                      "produced_by": "whisper.cpp via pywhispercpp, word timestamps"}}
                 update_record(root, rid, lambda rec, a=ta: set_asset(rec, a))
                 print(f"OK       {rid} transcript ({len(words)} words)")
+
+            if args.narration:
+                export_narration(root, rid, ta)
 
             # frames and contact sheet at a fixed sampling rate
             if args.frames:
@@ -376,6 +460,9 @@ def cmd_sync(lib, args):
                     print(f"OK       {rid} contact sheet {tag}")
         print(f"DONE     {rid}")
 
+    if args.narration and failed:
+        sys.exit(1)
+
 
 def cmd_rollback(lib, args):
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -406,10 +493,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", help=f"library root (default: ${reflib.ROOT_ENV} or this repository)")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("archive", help="move verified submissions from INBOX.md to LIBRARY.md")
     p = sub.add_parser("intake")
+    p.add_argument("--url", help="resolve just this submitted URL")
     p.add_argument("--fetch-metadata", action="store_true", help="resolve unknown URLs with yt-dlp (no media)")
     p = sub.add_parser("lookup")
-    p.add_argument("key", help="reference ID, original director ID or URL")
+    p.add_argument("key", help="reference ID, original ID or URL")
     p.add_argument("--path", metavar="ROLE", help="print only this asset's absolute path (video, audio, transcript, ...)")
     p = sub.add_parser("status")
     p.add_argument("ids", nargs="*")
@@ -419,19 +508,20 @@ def main():
     p.add_argument("--strict", action="store_true", help="also fail on missing media or unresolved intake URLs")
     p = sub.add_parser("sync")
     p.add_argument("ids", nargs="*")
+    p.add_argument("--narration", action="store_true", help="reuse transcript or audio first, then export spoken text")
     p.add_argument("--allow-download", action="store_true", help="download missing videos (authorized content only)")
     p.add_argument("--audio", action="store_true", help="extract 16 kHz mono audio.wav if missing")
     p.add_argument("--transcribe", action="store_true", help="whisper.cpp transcript if missing")
     p.add_argument("--frames", type=float, metavar="FPS", help="frames at FPS plus a contact sheet, if missing")
     p = sub.add_parser("rollback")
     p.add_argument("--manifest", required=True)
-    p.add_argument("--siblings-root", help="folder holding the director repositories (default: library root's parent)")
+    p.add_argument("--siblings-root", help="folder holding original repositories (default: library root's parent)")
     p.add_argument("--apply", action="store_true")
     p.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
     try:
         lib = reflib.Library(args.root)
-        {"intake": cmd_intake, "lookup": cmd_lookup, "status": cmd_status, "verify": cmd_verify,
+        {"archive": cmd_archive, "intake": cmd_intake, "lookup": cmd_lookup, "status": cmd_status, "verify": cmd_verify,
          "sync": cmd_sync, "rollback": cmd_rollback}[args.cmd](lib, args)
     except reflib.LibraryError as e:
         die(str(e))

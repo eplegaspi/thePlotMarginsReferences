@@ -1,14 +1,12 @@
 # Consumer contract
 
-How director repositories (Narrative, Storyboard, Motion Animatic, QA) read the reference library. The library owns
-downloading and preprocessing; consumers own their analysis and only read.
+External tools can read the catalog and reuse verified assets. Run the examples from the library root.
 
 ## Locating the library
 
 1. `--root <path>` on the CLI, or `reflib.Library("<path>")` in Python.
-2. Otherwise `$PLOTMARGINS_REFERENCES_ROOT`.
-3. Otherwise the repository that contains the script being run. Consumers normally call the script through the sibling
-   path `../thePlotMarginsReferences/scripts/…`, which resolves to that sibling checkout.
+2. Otherwise `$VIDEO_RESEARCH_ROOT`.
+3. Otherwise the repository that contains the script being run.
 
 If the catalog is not found, every entry point stops with a message naming the missing path and both ways to fix it.
 
@@ -17,16 +15,16 @@ If the catalog is not found, every entry point stops with a message naming the m
 CLI (standard library only, any `python3` ≥ 3.10):
 
 ```sh
-python3 ../thePlotMarginsReferences/scripts/refs.py lookup <reference-id | original-id | any URL alias>
-python3 ../thePlotMarginsReferences/scripts/refs.py lookup <key> --path video        # absolute path, or exit 2
-python3 ../thePlotMarginsReferences/scripts/refs.py status --json
-python3 ../thePlotMarginsReferences/scripts/refs.py verify <id ...>
+python3 scripts/refs.py lookup <reference-id | original-id | any URL alias>
+python3 scripts/refs.py lookup <key> --path video        # absolute path, or exit 2
+python3 scripts/refs.py status --json
+python3 scripts/refs.py verify <id ...>
 ```
 
 Python:
 
 ```python
-import sys; sys.path.insert(0, "../thePlotMarginsReferences/scripts")
+import sys; sys.path.insert(0, "scripts")
 import reflib
 lib = reflib.Library()                       # or reflib.Library(root)
 ref = lib.get("https://www.facebook.com/share/r/1FbmTLW4GL")   # -> catalog record (dict)
@@ -47,8 +45,8 @@ Asset roles: `video`, `audio` (16 kHz mono WAV), `transcript` (JSON: `id`, `mode
 
 | Situation | Error | What to do |
 | --- | --- | --- |
-| Library not found | `LibraryMissing`, CLI exit 2 | Clone it beside the consumer or set `PLOTMARGINS_REFERENCES_ROOT` |
-| URL/ID not catalogued | `ReferenceNotFound`, exit 2 | Add the URL to the library's `REFERENCES.md`, run `refs.py intake --fetch-metadata` there |
+| Library not found | `LibraryMissing`, CLI exit 2 | Clone it beside the consumer or set `VIDEO_RESEARCH_ROOT` |
+| URL/ID not catalogued | `ReferenceNotFound`, exit 2 | Add the URL to the library's `INBOX.md`, run `refs.py intake --fetch-metadata` there |
 | Media catalogued but not on disk | `MediaMissing`, exit 2 | In the library: `refs.py status <id>`, then `refs.py sync <id> …` |
 | Sampling not yet produced | `MediaMissing` naming the role | In the library: `refs.py sync <id> --frames <fps>` |
 

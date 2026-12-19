@@ -1,0 +1,3 @@
+interface:
+  display_name: "Complete Analysis"
+  short_description: "Build offline illustrated video analysis PDFs"

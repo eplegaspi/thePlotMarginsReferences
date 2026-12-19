@@ -1,1 +1,1 @@
-Read and follow @AGENTS.md, including its "Token efficiency and development discipline" section.
+Read and follow @AGENTS.md for research workflows, source handling and integrity checks.
