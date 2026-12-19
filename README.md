@@ -1,4 +1,8 @@
-# Video research library
+# The Plot Margins Laboratory
+
+[Build a creative model](docs/laboratory.md) from a verified collection or selected local clips. Keep the story, performance and visual rules portable. Choose Blender, Canvas or Three.js for the production instructions. Compare an independent render against the same evidence.
+
+## Reference library
 
 Use [INBOX.md](INBOX.md) for URLs, files and directories, one per line under **Intake**. Both workflows use this queue. [LIBRARY.md](LIBRARY.md) keeps successful URL lines and their notes. Successful local paths leave the queue. The original files stay in place. Failed entries remain available for retry.
 

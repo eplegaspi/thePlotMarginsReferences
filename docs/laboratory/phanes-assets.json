@@ -1,0 +1,128 @@
+{
+  "library": "ridiculous-story",
+  "requests": [
+    {
+      "kind": "props",
+      "id": "family_car"
+    },
+    {
+      "kind": "props",
+      "id": "bunker_reader",
+      "aliases": [
+        "bunker_scanner"
+      ],
+      "recipe": {
+        "id": "bunker_reader",
+        "kind": "prop",
+        "description": "Bunker access pedestal with alarm and slot",
+        "parts": [
+          {
+            "name": "foot",
+            "size": [
+              0.52,
+              0.46,
+              0.09
+            ],
+            "at": [
+              0,
+              0,
+              0.045
+            ],
+            "colour": "#183049",
+            "glow": 0
+          },
+          {
+            "name": "post",
+            "size": [
+              0.13,
+              0.13,
+              1.1
+            ],
+            "at": [
+              0,
+              0,
+              0.63
+            ],
+            "colour": "#294059",
+            "glow": 0
+          },
+          {
+            "name": "case",
+            "size": [
+              0.56,
+              0.3,
+              0.86
+            ],
+            "at": [
+              0,
+              0,
+              1.52
+            ],
+            "colour": "#152537",
+            "glow": 0
+          },
+          {
+            "name": "face",
+            "size": [
+              0.5,
+              0.05,
+              0.8
+            ],
+            "at": [
+              0,
+              -0.16,
+              1.52
+            ],
+            "colour": "#395779",
+            "glow": 0
+          },
+          {
+            "name": "alarm",
+            "size": [
+              0.38,
+              0.04,
+              0.24
+            ],
+            "at": [
+              0,
+              -0.2,
+              1.72
+            ],
+            "colour": "#FF492A",
+            "glow": 3
+          },
+          {
+            "name": "slot",
+            "size": [
+              0.34,
+              0.035,
+              0.09
+            ],
+            "at": [
+              0,
+              -0.2,
+              1.45
+            ],
+            "colour": "#101729",
+            "glow": 0
+          },
+          {
+            "name": "unlock",
+            "size": [
+              0.16,
+              0.05,
+              0.06
+            ],
+            "at": [
+              0,
+              -0.2,
+              1.29
+            ],
+            "colour": "#53F2DC",
+            "glow": 1
+          }
+        ]
+      }
+    }
+  ]
+}

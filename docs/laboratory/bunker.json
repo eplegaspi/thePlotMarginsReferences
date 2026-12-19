@@ -1,0 +1,132 @@
+[
+  {
+    "axis": "story",
+    "when": "introducing an exception",
+    "do": "establish the shared rule and show who breaks it within the same geography.",
+    "test": "Can a muted viewer identify the exception?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 3.33,
+        "seen": "An isolated figure fills the gap in a populated street."
+      }
+    ]
+  },
+  {
+    "axis": "camera",
+    "when": "entering an unfamiliar world",
+    "do": "move from a readable wide to the point of conflict, settling on the subject.",
+    "test": "Can the eye follow a single route from setting to protagonist?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 1.66,
+        "seen": "The opening descends from skyline to shopfronts and pavement."
+      }
+    ]
+  },
+  {
+    "axis": "design",
+    "when": "building a location",
+    "do": "repeat recognisable landmarks and introduce a foreground obstruction, an action lane and distant detail.",
+    "test": "Can the location be recognised from two angles without signage?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 44,
+        "seen": "Curbs, parked cars, weeds, loose papers and windows frame the pursuit."
+      }
+    ]
+  },
+  {
+    "axis": "direction",
+    "when": "demonstrating an abnormal reaction",
+    "do": "keep cause and response in a shared frame before cutting to a reaction.",
+    "test": "Can the viewer trace the paths of both parties without narration?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 47.06,
+        "seen": "The central figure and attackers share a road with visible space on either side."
+      }
+    ]
+  },
+  {
+    "axis": "acting",
+    "when": "a threat breaks its expected behaviour",
+    "do": "isolate a delayed reaction and change the gaze or pose before the next line.",
+    "test": "Does a silhouette or eyeline change sell the beat?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 50.09,
+        "seen": "One attacker fills the frame with a tilted head and wide, fixed stare."
+      }
+    ]
+  },
+  {
+    "axis": "lighting",
+    "when": "the danger changes",
+    "do": "change the motivated light on actors and surroundings together.",
+    "test": "With display text hidden, is the change of state still visible?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 122.09,
+        "seen": "Red monitor light reaches faces in a dark room after the blue night exterior."
+      }
+    ]
+  },
+  {
+    "axis": "editing",
+    "when": "a decision affects the world",
+    "do": "return to an established wide and show the consequence before cutting back.",
+    "test": "Does the returned location visibly differ from its setup?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 119.06,
+        "seen": "A wide street view interrupts the red interior before a return to the group."
+      }
+    ]
+  },
+  {
+    "axis": "sound",
+    "when": "a new speaker intrudes",
+    "do": "change vocal delivery and perspective, leaving room in the mix.",
+    "test": "Can listeners hear the interruption without seeing a caption?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 122.8,
+        "seen": "A close whisper replaces the speaking voice over the musical bed."
+      }
+    ]
+  },
+  {
+    "axis": "narration",
+    "when": "writing a hook",
+    "do": "give the rule and exception separate vocal beats using original wording.",
+    "test": "Can the listener identify the problem on first hearing?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 3.33,
+        "seen": "A first-person exception follows the general rule after a pause."
+      }
+    ]
+  },
+  {
+    "axis": "captions",
+    "when": "accenting a spoken beat",
+    "do": "anchor high-contrast text below the action and time it to speech.",
+    "test": "Are faces, hands and the clue unobstructed at phone size?",
+    "evidence": [
+      {
+        "sha256": "240431fb948a9941b5cb340eba11afe516ae27db8e47007532f092996475155c",
+        "at": 47.06,
+        "seen": "A short yellow caption sits low against the road beneath the action."
+      }
+    ]
+  }
+]
